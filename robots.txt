@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 绑定独立域名后取消注释并替换为你的真实域名：
+# Sitemap: https://your-domain.example/sitemap.xml

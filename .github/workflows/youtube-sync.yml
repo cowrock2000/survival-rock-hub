@@ -1,0 +1,50 @@
+name: YouTube RSS Sync
+
+on:
+  workflow_dispatch:
+  # 准备开启每日自动检测时，取消下面两行注释：
+  # schedule:
+  #   - cron: "0 2 * * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check YouTube RSS for new videos
+        run: node scripts/sync_youtube.mjs
+
+      - name: Validate JSON files
+        run: |
+          node -e "
+            const fs = require('fs');
+            for (const f of ['data/site.config.json','data/videos.json','data/gear.json','data/comments.sample.json']) {
+              JSON.parse(fs.readFileSync(f, 'utf8'));
+            }
+            if (fs.existsSync('data/pending_videos.json')) {
+              JSON.parse(fs.readFileSync('data/pending_videos.json', 'utf8'));
+            }
+            console.log('All JSON files valid.');
+          "
+
+      - name: Create PR if pending videos updated
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: queue new YouTube videos from RSS"
+          branch: chore/youtube-rss-sync
+          title: "[Auto] 检测到新 YouTube 视频待整理"
+          body: |
+            此 PR 由 YouTube RSS 同步工作流自动生成。
+            请交给 Gemini Agent 读取 `data/pending_videos.json`，生成四语（繁/简/英/西）结构化卡片写入 `data/videos.json`，人工核对安全参数后合并。
+          labels: auto-sync

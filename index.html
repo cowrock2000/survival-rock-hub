@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生存狂-Rock | 城市安全屋檔案館</title>
+  <meta name="description" content="生存狂-Rock 城市與極端環境生存指南：不哄人、不拍爽片，提供通訊、水資源、食物保存知識庫、離線計算工具、裝備避坑榜與四語實測反饋區。" />
+  <style>
+    /* ========= DESIGN TOKENS ========= */
+    :root {
+      --font-sans: ui-sans-serif, system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --max-w: 1180px;
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111312;
+      --bg-header: rgba(17, 19, 18, 0.9);
+      --surface: #181b19;
+      --surface-2: #202421;
+      --surface-hover: #262b27;
+      --border: #2b322d;
+      --border-strong: #3d463f;
+      --text: #ece8df;
+      --text-muted: #9fa59d;
+      --text-dim: #757d73;
+      --accent: #e6942d;
+      --accent-hover: #f2a23f;
+      --accent-soft: rgba(230, 148, 45, 0.14);
+      --accent-ink: #16130d;
+      --ok: #6fa073;
+      --ok-soft: rgba(111, 160, 115, 0.15);
+      --warn: #e0aa3e;
+      --warn-soft: rgba(224, 170, 62, 0.15);
+      --bad: #dc6d5c;
+      --bad-soft: rgba(220, 109, 92, 0.15);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f0e8;
+      --bg-header: rgba(243, 240, 232, 0.94);
+      --surface: #faf8f3;
+      --surface-2: #ece7dc;
+      --surface-hover: #e3ddd0;
+      --border: #d5cfc0;
+      --border-strong: #bdb5a2;
+      --text: #1b1e1c;
+      --text-muted: #525750;
+      --text-dim: #73786f;
+      --accent: #b85d0f;
+      --accent-hover: #9f4e0a;
+      --accent-soft: rgba(184, 93, 15, 0.11);
+      --accent-ink: #ffffff;
+      --ok: #2f6137;
+      --ok-soft: rgba(47, 97, 55, 0.11);
+      --warn: #8c640d;
+      --warn-soft: rgba(140, 100, 13, 0.12);
+      --bad: #a8372b;
+      --bad-soft: rgba(168, 55, 43, 0.11);
+      --shadow: 0 10px 28px rgba(30, 26, 18, 0.08);
+    }
+
+    /* ========= BASE RESET ========= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; background: var(--bg); color: var(--text); }
+    body {
+      margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text);
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+      min-height: 100vh; display: flex; flex-direction: column;
+      transition: background var(--transition), color var(--transition);
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+    main { flex: 1; padding-bottom: 64px; }
+
+    /* ========= HEADER ========= */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--bg-header); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; min-height: 62px; padding: 8px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong); background: var(--surface);
+      display: grid; place-items: center; color: var(--accent); flex-shrink: 0;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-title { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.01em; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.08em; color: var(--text-muted); text-transform: uppercase; }
+
+    .nav-tabs { display: flex; align-items: center; gap: 3px; overflow-x: auto; scrollbar-width: none; }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      background: transparent; border: 1px solid transparent; color: var(--text-muted);
+      padding: 6px 11px; border-radius: var(--radius-sm); font-size: 0.86rem; font-weight: 500;
+      white-space: nowrap; cursor: pointer; transition: all var(--transition);
+    }
+    .nav-btn:hover { color: var(--text); background: var(--surface); }
+    .nav-btn.active {
+      color: var(--accent); background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 32%, transparent); font-weight: 600;
+    }
+
+    .header-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .lang-group {
+      display: inline-flex; align-items: center; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px; gap: 1px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--text-muted); font-size: 0.72rem;
+      font-weight: 600; padding: 5px 7px; border-radius: 4px; cursor: pointer;
+      transition: all var(--transition); white-space: nowrap;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active { background: var(--accent); color: var(--accent-ink); }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+      display: grid; place-items: center; cursor: pointer; transition: all var(--transition);
+    }
+    .icon-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-2); }
+
+    .status-strip { border-bottom: 1px solid var(--border); background: var(--surface); font-size: 0.75rem; color: var(--text-muted); }
+    .status-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 6px 0; }
+    .status-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-tag {
+      font-family: var(--font-mono); font-size: 0.68rem; padding: 2px 7px; border-radius: 4px;
+      background: var(--ok-soft); color: var(--ok); font-weight: 600; letter-spacing: 0.03em;
+    }
+    .status-action {
+      background: none; border: none; padding: 0; color: var(--accent); cursor: pointer;
+      font-size: 0.74rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .mobile-nav-bar { display: none; border-top: 1px solid var(--border); padding: 6px 0; }
+
+    /* ========= VIEWS & SECTIONS ========= */
+    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 0.73rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; display: block;
+    }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .section-title { font-size: 1.52rem; font-weight: 700; letter-spacing: -0.025em; margin: 0; line-height: 1.25; }
+    .section-desc { margin: 6px 0 0; color: var(--text-muted); font-size: 0.94rem; max-width: 680px; }
+    .section-block { margin-top: 48px; }
+
+    /* ========= BUTTONS & BADGES ========= */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 17px; border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; transition: all var(--transition); white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-2); }
+    .btn-danger { background: var(--bad-soft); color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 4px;
+      font-size: 0.71rem; font-weight: 600; font-family: var(--font-mono); letter-spacing: 0.03em; white-space: nowrap;
+    }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .badge-bad { background: var(--bad-soft); color: var(--bad); }
+    .badge-neutral { background: var(--surface-2); color: var(--text-muted); }
+
+    /* ========= CARDS & GRIDS ========= */
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 20px; transition: border-color var(--transition), transform var(--transition), background var(--transition);
+    }
+    .card-interactive { cursor: pointer; }
+    .card-interactive:hover { border-color: var(--border-strong); background: var(--surface-2); transform: translateY(-2px); }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+    /* ========= HERO ========= */
+    .hero {
+      padding: 40px 0 24px; display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 26px; align-items: stretch;
+    }
+    .hero h1 { font-size: clamp(1.95rem, 4vw, 2.95rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 15px; }
+    .hero-copy { color: var(--text-muted); font-size: 1rem; max-width: 590px; margin: 0 0 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .metrics-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .metric-val { font-family: var(--font-mono); font-size: 1.28rem; font-weight: 700; line-height: 1.2; }
+    .metric-lbl { font-size: 0.77rem; color: var(--text-muted); margin-top: 3px; }
+
+    .brief-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; box-shadow: var(--shadow);
+    }
+    .brief-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+    .brief-title { font-size: 1.15rem; font-weight: 700; line-height: 1.35; margin: 12px 0 0; }
+    .brief-desc { margin: 9px 0 0; color: var(--text-muted); font-size: 0.89rem; }
+    .brief-meta { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); margin-bottom: 14px; }
+    .brief-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .pillar-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); font-weight: 700; margin-bottom: 9px; display: flex; justify-content: space-between; }
+    .pillar-name { font-size: 1.02rem; font-weight: 700; margin: 0 0 7px; line-height: 1.3; }
+    .pillar-desc { font-size: 0.86rem; color: var(--text-muted); margin: 0; }
+    .tool-preview-title { font-size: 1rem; font-weight: 700; margin: 8px 0 5px; }
+    .tool-preview-desc { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 12px; }
+    .text-link { color: var(--accent); font-size: 0.83rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+
+    /* ========= FILTERS & SEARCH ========= */
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.81rem; font-weight: 500;
+      cursor: pointer; transition: all var(--transition); white-space: nowrap;
+    }
+    .chip:hover { color: var(--text); border-color: var(--border-strong); }
+    .chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+    .search-input {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 8px 12px; font-size: 0.86rem; min-width: 240px; outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+
+    /* ========= ARCHIVE ========= */
+    .archive-card { display: flex; flex-direction: column; gap: 11px; }
+    .archive-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .archive-title { font-size: 1.03rem; font-weight: 700; margin: 0; line-height: 1.38; }
+    .archive-summary { margin: 0; color: var(--text-muted); font-size: 0.88rem; }
+    .archive-bullets { margin: 0; padding-left: 18px; color: var(--text-muted); font-size: 0.83rem; display: flex; flex-direction: column; gap: 4px; }
+    .archive-footer { margin-top: auto; padding-top: 11px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    /* ========= TOOLKIT ========= */
+    .subtabs-wrap { overflow-x: auto; scrollbar-width: none; margin-bottom: 20px; }
+    .subtabs-wrap::-webkit-scrollbar { display: none; }
+    .subtabs {
+      display: inline-flex; gap: 5px; padding: 4px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-md); white-space: nowrap;
+    }
+    .subtab {
+      border: none; background: transparent; color: var(--text-muted); padding: 8px 13px;
+      border-radius: var(--radius-sm); font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all var(--transition);
+    }
+    .subtab:hover { color: var(--text); }
+    .subtab.active { background: var(--accent); color: var(--accent-ink); }
+    .tool-panel { display: none; }
+    .tool-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    .tool-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px; align-items: start; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 13px; }
+    .field label { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); }
+    .field input[type="number"], .field input[type="text"], .field input[type="date"], .field select, .field textarea {
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 8px 11px; font-size: 0.9rem; outline: none; width: 100%;
+    }
+    .field textarea { resize: vertical; min-height: 78px; line-height: 1.5; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+    .divider { border: 0; border-top: 1px solid var(--border); margin: 18px 0; }
+    .panel-subtitle { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 12px; }
+
+    .appliance-list { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+    .appliance-item {
+      display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center;
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg);
+    }
+    .appliance-item.checked { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+    .appliance-check { display: flex; align-items: center; gap: 9px; cursor: pointer; min-width: 0; }
+    .appliance-check input { accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+    .appliance-name { font-size: 0.87rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .appliance-watt { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; }
+    .hours-wrap { display: flex; align-items: center; gap: 4px; font-size: 0.76rem; color: var(--text-muted); }
+    .hours-input { width: 52px; padding: 4px 6px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); text-align: right; font-family: var(--font-mono); font-size: 0.8rem; }
+
+    .result-box {
+      position: sticky; top: 118px; background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .result-primary { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .result-label { font-size: 0.76rem; color: var(--text-muted); font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
+    .result-big { font-family: var(--font-mono); font-size: 1.95rem; font-weight: 800; color: var(--accent); line-height: 1.15; margin-top: 4px; }
+    .result-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .mini-stat { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 11px; }
+    .mini-stat-val { font-family: var(--font-mono); font-size: 1rem; font-weight: 700; }
+    .mini-stat-lbl { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+
+    .callout { padding: 11px 13px; border-radius: var(--radius-sm); font-size: 0.84rem; line-height: 1.55; border: 1px solid transparent; }
+    .callout-ok { background: var(--ok-soft); color: var(--ok); border-color: color-mix(in srgb, var(--ok) 35%, transparent); }
+    .callout-warn { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+    .callout-bad { background: var(--bad-soft); color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, transparent); }
+
+    .bar-track { height: 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; display: flex; }
+    .bar-seg-a { background: var(--accent); transition: width 0.25s ease; }
+    .bar-seg-b { background: var(--ok); transition: width 0.25s ease; }
+    .bar-legend { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; font-family: var(--font-mono); gap: 8px; flex-wrap: wrap; }
+
+    /* ========= CONTACT CARD (PRINTABLE) ========= */
+    .contact-card-preview {
+      background: var(--bg); border: 1px dashed var(--border-strong); border-radius: var(--radius-md);
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .cc-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .cc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 0.86rem; }
+    .cc-item-lbl { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; }
+    .cc-item-val { font-weight: 700; margin-top: 2px; word-break: break-word; }
+
+    /* ========= CHECKLIST & RED FLAGS ========= */
+    .check-row {
+      display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); cursor: pointer;
+    }
+    .check-row:hover { border-color: var(--border-strong); }
+    .check-row.done { opacity: 0.65; }
+    .check-row.done .check-text { text-decoration: line-through; }
+    .check-row.flag-on { border-color: var(--bad); background: var(--bad-soft); }
+    .check-row input { margin-top: 3px; accent-color: var(--ok); width: 16px; height: 16px; cursor: pointer; flex-shrink: 0; }
+    .check-row.flag-row input { accent-color: var(--bad); }
+    .check-content { flex: 1; min-width: 0; }
+    .check-text { font-size: 0.9rem; font-weight: 600; }
+    .check-note { font-size: 0.79rem; color: var(--text-muted); margin-top: 2px; }
+
+    .add-item-form { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .add-item-form input[type="text"], .add-item-form input[type="date"], .add-item-form select {
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 8px 11px; font-size: 0.86rem; outline: none;
+    }
+    .add-item-form input[type="text"] { flex: 1; min-width: 170px; }
+
+    /* ========= TABLES ========= */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; font-size: 0.86rem; }
+    th {
+      text-align: left; padding: 12px 14px; font-family: var(--font-mono); font-size: 0.72rem;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted);
+      background: var(--surface-2); border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 13px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-2); }
+    .gear-name { font-weight: 700; margin-bottom: 2px; }
+    .gear-alt { color: var(--ok); font-weight: 600; font-size: 0.82rem; }
+
+    /* ========= COMMUNITY FEEDBACK ========= */
+    .comment-list { display: flex; flex-direction: column; gap: 12px; }
+    .comment-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; }
+    .comment-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .comment-author { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.88rem; }
+    .comment-body { margin: 0 0 10px; font-size: 0.93rem; line-height: 1.6; }
+    .comment-translated-tag {
+      font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent);
+      background: var(--accent-soft); padding: 2px 6px; border-radius: 4px; margin-bottom: 6px; display: inline-block;
+    }
+    .comment-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 0.8rem; color: var(--text-muted); }
+    .link-btn {
+      background: none; border: none; padding: 0; color: var(--accent); cursor: pointer;
+      font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .vote-btn {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 999px;
+      padding: 3px 10px; cursor: pointer; font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-muted);
+    }
+    .vote-btn.voted { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+
+    /* ========= ABOUT & PIPELINE ========= */
+    .manifesto-quote { border-left: 3px solid var(--accent); padding: 6px 0 6px 16px; font-size: 1.12rem; font-weight: 600; margin: 0 0 16px; line-height: 1.5; }
+    .i18n-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .i18n-item { padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); font-size: 0.83rem; }
+    .i18n-item strong { display: block; font-family: var(--font-mono); color: var(--accent); font-size: 0.76rem; margin-bottom: 2px; }
+
+    .pipeline-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .pipeline-step { padding: 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); }
+    .step-num { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .step-title { font-weight: 700; font-size: 0.94rem; margin-bottom: 4px; }
+    .step-desc { font-size: 0.82rem; color: var(--text-muted); margin: 0; }
+
+    /* ========= MODAL ========= */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 660px; max-height: 88vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      padding: 24px; box-shadow: var(--shadow); animation: fadeIn 0.2s ease;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+    .modal-title { font-size: 1.22rem; font-weight: 700; line-height: 1.35; margin: 8px 0 0; }
+    .modal-close { background: var(--surface-2); border: 1px solid var(--border); width: 32px; height: 32px; border-radius: var(--radius-sm); cursor: pointer; display: grid; place-items: center; flex-shrink: 0; color: var(--text-muted); }
+    .modal-section-title { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 16px 0 7px; font-weight: 700; }
+    .modal-list { margin: 0; padding-left: 18px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 5px; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+    /* ========= FOOTER ========= */
+    .site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 22px 0; font-size: 0.8rem; color: var(--text-muted); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    /* ========= RESPONSIVE ========= */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 26px; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .pipeline-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tool-grid { grid-template-columns: 1fr; }
+      .result-box { position: static; }
+    }
+    @media (max-width: 820px) {
+      .desktop-nav { display: none; }
+      .mobile-nav-bar { display: block; }
+      .metrics-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .search-input { width: 100%; min-width: 0; }
+    }
+    @media (max-width: 560px) {
+      .container { padding: 0 14px; }
+      .grid-4, .grid-3, .field-row, .field-row-3, .i18n-grid, .pipeline-steps, .cc-grid { grid-template-columns: 1fr; }
+      .brand-sub { display: none; }
+      .appliance-item { grid-template-columns: 1fr auto; }
+      .appliance-watt { grid-column: 1 / 2; padding-left: 25px; }
+      .lang-btn { padding: 5px 6px; font-size: 0.7rem; }
+    }
+
+    @media print {
+      :root, html[data-theme="dark"], html[data-theme="light"] {
+        --bg: #fff; --surface: #fff; --surface-2: #f4f4f4; --border: #ccc; --border-strong: #888;
+        --text: #111; --text-muted: #444; --text-dim: #666; --accent: #000; --accent-soft: #efefef;
+        --ok: #1b5e20; --warn: #795500; --bad: #8b0000;
+      }
+      .site-header, .status-strip, .site-footer, .hero-actions, .toolbar, .subtabs-wrap, .add-item-form, .modal-actions, .no-print { display: none !important; }
+      .card, .brief-panel, .result-box, .contact-card-preview { box-shadow: none !important; break-inside: avoid; }
+      body { font-size: 11pt; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand" id="brandHome" role="button" tabindex="0">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 20 7 20 17 12 22 4 17 4 7 12 2"/>
+              <path d="M12 8v8M8.5 11.5h7"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title" id="brandTitle">生存狂-Rock</span>
+            <span class="brand-sub">FIELD MANUAL // V2 PREVIEW</span>
+          </div>
+        </div>
+
+        <nav class="nav-tabs desktop-nav" id="desktopNav" aria-label="Main navigation"></nav>
+
+        <div class="header-controls">
+          <div class="lang-group" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn" data-lang="zh-Hant">繁</button>
+            <button type="button" class="lang-btn" data-lang="zh-Hans">简</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="es">ES</button>
+          </div>
+          <button type="button" class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+            <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+          </button>
+          <button type="button" class="icon-btn" id="printBtn" title="Print" aria-label="Print">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav-bar">
+        <nav class="nav-tabs" id="mobileNav" aria-label="Mobile navigation"></nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- LANGUAGE STATUS BAR -->
+  <div class="status-strip">
+    <div class="container status-inner">
+      <div class="status-left">
+        <span class="status-tag">OFFLINE-READY</span>
+        <span id="langStatusText"></span>
+      </div>
+      <button type="button" class="status-action" id="autoLangBtn"></button>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- VIEW 1: HOME -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div>
+          <span class="eyebrow" data-i18n="hero.eyebrow"></span>
+          <h1 data-i18n="hero.title"></h1>
+          <p class="hero-copy" data-i18n="hero.desc"></p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-goto="tools" data-i18n="hero.ctaPrimary"></button>
+            <button type="button" class="btn btn-secondary" data-goto="community" data-i18n="hero.ctaCommunity"></button>
+            <a class="btn btn-secondary" href="https://www.youtube.com/channel/UCnwtJooAivVvozXNX2FHxjA" target="_blank" rel="noopener" data-i18n="hero.ctaSecondary"></a>
+          </div>
+          <div class="metrics-row">
+            <div><div class="metric-val">3.8K+</div><div class="metric-lbl" data-i18n="hero.m1"></div></div>
+            <div><div class="metric-val">161K</div><div class="metric-lbl" data-i18n="hero.m2"></div></div>
+            <div><div class="metric-val">7</div><div class="metric-lbl" data-i18n="hero.m3"></div></div>
+            <div><div class="metric-val">4</div><div class="metric-lbl" data-i18n="hero.m4"></div></div>
+          </div>
+        </div>
+
+        <aside class="brief-panel">
+          <div>
+            <div class="brief-top">
+              <span class="badge badge-accent" data-i18n="featured.badge"></span>
+              <span class="mono" style="font-size:0.75rem;color:var(--text-dim);">PWR-01</span>
+            </div>
+            <h2 class="brief-title" data-i18n="featured.title"></h2>
+            <p class="brief-desc" data-i18n="featured.desc"></p>
+          </div>
+          <div>
+            <div class="brief-meta">
+              <span>161K views</span><span>20:01</span><span data-i18n="featured.cat"></span>
+            </div>
+            <div class="brief-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="openPowerFromHero" data-i18n="featured.btnCalc"></button>
+              <button type="button" class="btn btn-secondary btn-sm" id="openFeaturedBrief" data-i18n="featured.btnBrief"></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="pillars.title"></h2>
+            <p class="section-desc" data-i18n="pillars.desc"></p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-goto="archive" data-i18n="pillars.viewAll"></button>
+        </div>
+        <div class="grid-4" id="pillarsGrid"></div>
+      </div>
+
+      <div class="section-block">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="quickTools.title"></h2>
+            <p class="section-desc" data-i18n="quickTools.desc"></p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-goto="tools" data-i18n="quickTools.viewAll"></button>
+        </div>
+        <div class="grid-3" id="quickToolsGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ARCHIVE -->
+    <section class="view" id="view-archive">
+      <div style="padding-top:28px;">
+        <span class="eyebrow" data-i18n="archive.eyebrow"></span>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="archive.title"></h2>
+            <p class="section-desc" data-i18n="archive.desc"></p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="filter-row" id="archiveFilters"></div>
+          <input type="search" class="search-input" id="archiveSearch" />
+        </div>
+        <div class="grid-2" id="archiveGrid"></div>
+        <p id="archiveEmpty" style="display:none;color:var(--text-muted);text-align:center;padding:36px 0;" data-i18n="archive.empty"></p>
+      </div>
+    </section>
+
+    <!-- VIEW 3: TOOLKIT (7 MODULES) -->
+    <section class="view" id="view-tools">
+      <div style="padding-top:28px;">
+        <span class="eyebrow" data-i18n="tools.eyebrow"></span>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="tools.title"></h2>
+            <p class="section-desc" data-i18n="tools.desc"></p>
+          </div>
+        </div>
+
+        <div class="subtabs-wrap">
+          <div class="subtabs" role="tablist">
+            <button type="button" class="subtab active" data-tool="power" data-i18n="tools.tabPower"></button>
+            <button type="button" class="subtab" data-tool="water" data-i18n="tools.tabWater"></button>
+            <button type="button" class="subtab" data-tool="disinfect" data-i18n="tools.tabDisinfect"></button>
+            <button type="button" class="subtab" data-tool="food" data-i18n="tools.tabFood"></button>
+            <button type="button" class="subtab" data-tool="comms" data-i18n="tools.tabComms"></button>
+            <button type="button" class="subtab" data-tool="fifo" data-i18n="tools.tabFifo"></button>
+            <button type="button" class="subtab" data-tool="checklist" data-i18n="tools.tabChecklist"></button>
+          </div>
+        </div>
+
+        <!-- 1. POWER + SOLAR -->
+        <div class="tool-panel active" id="panel-power">
+          <div class="tool-grid">
+            <div class="card">
+              <div class="field-row">
+                <div class="field">
+                  <label for="powerDays" data-i18n="power.daysLabel"></label>
+                  <input type="number" id="powerDays" min="1" max="30" value="3" />
+                </div>
+                <div class="field">
+                  <label for="powerEff" data-i18n="power.effLabel"></label>
+                  <select id="powerEff">
+                    <option value="0.76" selected>LiFePO4 (≈76% net)</option>
+                    <option value="0.68">NMC / Standard (≈68% net)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:6px;"><label data-i18n="power.devicesLabel"></label></div>
+              <div class="appliance-list" id="applianceList"></div>
+
+              <hr class="divider" />
+              <h3 class="panel-subtitle" data-i18n="power.solarTitle"></h3>
+              <div class="field-row">
+                <div class="field">
+                  <label for="solarWatts" data-i18n="power.solarWatts"></label>
+                  <input type="number" id="solarWatts" min="0" max="2000" step="20" value="100" />
+                </div>
+                <div class="field">
+                  <label for="solarHours" data-i18n="power.solarHours"></label>
+                  <input type="number" id="solarHours" min="0" max="12" step="0.5" value="4" />
+                </div>
+              </div>
+            </div>
+
+            <div class="result-box">
+              <div class="result-primary">
+                <div class="result-label" data-i18n="power.resCapacity"></div>
+                <div class="result-big" id="resBatteryWh">0 Wh</div>
+              </div>
+              <div class="result-stats">
+                <div class="mini-stat"><div class="mini-stat-val" id="resDailyWh">0 Wh</div><div class="mini-stat-lbl" data-i18n="power.resDaily"></div></div>
+                <div class="mini-stat"><div class="mini-stat-val" id="resPeakW">0 W</div><div class="mini-stat-lbl" data-i18n="power.resPeak"></div></div>
+                <div class="mini-stat"><div class="mini-stat-val" id="resSolarHarvest">0 Wh</div><div class="mini-stat-lbl" data-i18n="power.resSolar"></div></div>
+                <div class="mini-stat"><div class="mini-stat-val" id="resRechargeDays">-</div><div class="mini-stat-lbl" data-i18n="power.resRecharge"></div></div>
+              </div>
+              <div class="mini-stat" style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="mini-stat-lbl" style="margin:0;" data-i18n="power.resBudget"></span>
+                <span class="mini-stat-val" id="resBudget">$0</span>
+              </div>
+              <div id="powerAdvice" class="callout callout-ok"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. WATER & RATIONS -->
+        <div class="tool-panel" id="panel-water">
+          <div class="tool-grid">
+            <div class="card">
+              <div class="field-row">
+                <div class="field"><label for="wfAdults" data-i18n="wf.adults"></label><input type="number" id="wfAdults" min="1" max="20" value="2" /></div>
+                <div class="field"><label for="wfKids" data-i18n="wf.kids"></label><input type="number" id="wfKids" min="0" max="20" value="0" /></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label for="wfDays" data-i18n="wf.days"></label><input type="number" id="wfDays" min="1" max="365" value="14" /></div>
+                <div class="field">
+                  <label for="wfClimate" data-i18n="wf.climate"></label>
+                  <select id="wfClimate">
+                    <option value="1" data-i18n="wf.climateNormal"></option>
+                    <option value="1.35" data-i18n="wf.climateHot"></option>
+                  </select>
+                </div>
+              </div>
+              <div class="filter-row">
+                <button type="button" class="chip" data-days="3">72h</button>
+                <button type="button" class="chip" data-days="14">14d</button>
+                <button type="button" class="chip" data-days="30">30d</button>
+                <button type="button" class="chip" data-days="90">90d</button>
+              </div>
+            </div>
+
+            <div class="result-box">
+              <div class="result-primary">
+                <div class="result-label" data-i18n="wf.resWaterTotal"></div>
+                <div class="result-big" id="resWaterL">0 L</div>
+              </div>
+              <div>
+                <div class="bar-track">
+                  <div class="bar-seg-a" id="waterBarDrink" style="width:55%"></div>
+                  <div class="bar-seg-b" id="waterBarUtil" style="width:45%"></div>
+                </div>
+                <div class="bar-legend"><span id="waterDrinkLbl"></span><span id="waterUtilLbl"></span></div>
+              </div>
+              <div class="result-stats">
+                <div class="mini-stat"><div class="mini-stat-val" id="resJugs">0</div><div class="mini-stat-lbl" data-i18n="wf.resJugs"></div></div>
+                <div class="mini-stat"><div class="mini-stat-val" id="resKcal">0</div><div class="mini-stat-lbl" data-i18n="wf.resKcal"></div></div>
+                <div class="mini-stat"><div class="mini-stat-val" id="resGrain">0 kg</div><div class="mini-stat-lbl" data-i18n="wf.resGrain"></div></div>
+                <div class="mini-stat"><div class="mini-stat-val" id="resCans">0</div><div class="mini-stat-lbl" data-i18n="wf.resCans"></div></div>
+              </div>
+              <div id="wfTip" class="callout callout-ok"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. WATER DISINFECTION -->
+        <div class="tool-panel" id="panel-disinfect">
+          <div class="tool-grid">
+            <div class="card">
+              <div class="field-row">
+                <div class="field">
+                  <label for="disLiters" data-i18n="dis.litersLabel"></label>
+                  <input type="number" id="disLiters" min="0.5" max="200" step="0.5" value="5" />
+                </div>
+                <div class="field">
+                  <label for="disClarity" data-i18n="dis.clarityLabel"></label>
+                  <select id="disClarity">
+                    <option value="clear" data-i18n="dis.clear"></option>
+                    <option value="cloudy" data-i18n="dis.cloudy"></option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="disMethod" data-i18n="dis.methodLabel"></label>
+                  <select id="disMethod">
+                    <option value="boil" data-i18n="dis.mBoil"></option>
+                    <option value="bleach6" data-i18n="dis.mBleach6"></option>
+                    <option value="bleach8" data-i18n="dis.mBleach8"></option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="disAlt" data-i18n="dis.altLabel"></label>
+                  <select id="disAlt">
+                    <option value="low" data-i18n="dis.altLow"></option>
+                    <option value="high" data-i18n="dis.altHigh"></option>
+                  </select>
+                </div>
+              </div>
+              <div class="callout callout-warn" data-i18n="dis.safetyWarn"></div>
+            </div>
+
+            <div class="result-box">
+              <div class="result-primary">
+                <div class="result-label" id="disPrimaryLabel"></div>
+                <div class="result-big" id="disPrimaryVal">-</div>
+              </div>
+              <div class="result-stats">
+                <div class="mini-stat"><div class="mini-stat-val" id="disWaitVal">-</div><div class="mini-stat-lbl" data-i18n="dis.resWait"></div></div>
+                <div class="mini-stat"><div class="mini-stat-val" id="disMlVal">-</div><div class="mini-stat-lbl" data-i18n="dis.resMeasure"></div></div>
+              </div>
+              <ul class="modal-list" id="disSteps" style="font-size:0.86rem;color:var(--text-muted);"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. FOOD PRESERVATION & CANNING SAFETY -->
+        <div class="tool-panel" id="panel-food">
+          <div class="card" style="margin-bottom:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <div>
+                <h3 style="margin:0;font-size:1.08rem;" data-i18n="foodRef.title"></h3>
+                <p style="margin:4px 0 0;font-size:0.85rem;color:var(--text-muted);" data-i18n="foodRef.desc"></p>
+              </div>
+              <div class="filter-row" id="foodRefFilters"></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="foodRef.thType"></th>
+                    <th data-i18n="foodRef.thMethod"></th>
+                    <th data-i18n="foodRef.thShelf"></th>
+                    <th data-i18n="foodRef.thRisk"></th>
+                  </tr>
+                </thead>
+                <tbody id="foodRefBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 6px;font-size:1.08rem;" data-i18n="canCheck.title"></h3>
+            <p style="margin:0 0 14px;font-size:0.86rem;color:var(--text-muted);" data-i18n="canCheck.desc"></p>
+            <div class="grid-2" id="canFlagGrid" style="gap:10px;"></div>
+            <div id="canVerdict" class="callout callout-ok" style="margin-top:14px;"></div>
+          </div>
+        </div>
+
+        <!-- 5. COMMS & PRINTABLE CONTACT CARD -->
+        <div class="tool-panel" id="panel-comms">
+          <div class="tool-grid">
+            <div class="card">
+              <h3 style="margin:0 0 8px;font-size:1.08rem;" data-i18n="comms.bandTitle"></h3>
+              <div class="filter-row" id="commsRegionFilters" style="margin-bottom:14px;"></div>
+              <div class="mini-stat" style="margin-bottom:12px;">
+                <div class="result-label" data-i18n="comms.regionBandLbl"></div>
+                <div class="mini-stat-val" style="color:var(--accent);font-size:1.25rem;margin-top:4px;" id="commsBandVal"></div>
+                <div class="check-note" id="commsBandNote" style="margin-top:6px;"></div>
+              </div>
+              <div class="callout callout-warn" data-i18n="comms.lawNote"></div>
+
+              <hr class="divider" />
+              <h3 class="panel-subtitle" data-i18n="comms.formTitle"></h3>
+              <div class="field-row">
+                <div class="field"><label for="ccPrimary" data-i18n="comms.fPrimary"></label><input type="text" id="ccPrimary" placeholder="CH0 / 433.xxx MHz" /></div>
+                <div class="field"><label for="ccBackup" data-i18n="comms.fBackup"></label><input type="text" id="ccBackup" placeholder="CH1 / PMR / VHF" /></div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label for="ccWindow" data-i18n="comms.fWindow"></label><input type="text" id="ccWindow" placeholder="08:00 / 20:00 (5 min)" /></div>
+                <div class="field"><label for="ccCallsign" data-i18n="comms.fCallsign"></label><input type="text" id="ccCallsign" placeholder="ROCK-HOME / Code" /></div>
+              </div>
+              <div class="field"><label for="ccRally" data-i18n="comms.fRally"></label><input type="text" id="ccRally" /></div>
+            </div>
+
+            <div class="result-box">
+              <div class="contact-card-preview">
+                <div class="cc-header">
+                  <div>
+                    <div class="mono" style="font-size:0.72rem;color:var(--accent);font-weight:700;">COMMS // OPSEC CARD</div>
+                    <strong style="font-size:1rem;" data-i18n="comms.cardTitle"></strong>
+                  </div>
+                  <span class="badge badge-neutral" id="ccRegionTag"></span>
+                </div>
+                <div class="cc-grid">
+                  <div><div class="cc-item-lbl" data-i18n="comms.fPrimary"></div><div class="cc-item-val mono" id="pvPrimary">-</div></div>
+                  <div><div class="cc-item-lbl" data-i18n="comms.fBackup"></div><div class="cc-item-val mono" id="pvBackup">-</div></div>
+                  <div><div class="cc-item-lbl" data-i18n="comms.fWindow"></div><div class="cc-item-val mono" id="pvWindow">-</div></div>
+                  <div><div class="cc-item-lbl" data-i18n="comms.fCallsign"></div><div class="cc-item-val mono" id="pvCallsign">-</div></div>
+                </div>
+                <div style="border-top:1px solid var(--border);padding-top:10px;">
+                  <div class="cc-item-lbl" data-i18n="comms.fRally"></div>
+                  <div class="cc-item-val" id="pvRally">-</div>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm no-print" id="ccPrintBtn" data-i18n="comms.printBtn"></button>
+              <div class="callout callout-ok" data-i18n="comms.opsecTip"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. FIFO ROTATION TRACKER -->
+        <div class="tool-panel" id="panel-fifo">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <div>
+                <h3 style="margin:0;font-size:1.08rem;" data-i18n="fifo.title"></h3>
+                <p style="margin:4px 0 0;font-size:0.85rem;color:var(--text-muted);" data-i18n="fifo.desc"></p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" id="fifoSummaryBadges"></div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="fifo.thItem"></th>
+                    <th data-i18n="fifo.thCat"></th>
+                    <th data-i18n="fifo.thQty"></th>
+                    <th data-i18n="fifo.thExpiry"></th>
+                    <th data-i18n="fifo.thStatus"></th>
+                    <th class="no-print"></th>
+                  </tr>
+                </thead>
+                <tbody id="fifoBody"></tbody>
+              </table>
+            </div>
+
+            <form class="add-item-form no-print" id="fifoForm">
+              <input type="text" id="fifoName" required />
+              <select id="fifoCat">
+                <option value="water"></option>
+                <option value="food"></option>
+                <option value="comms"></option>
+                <option value="gear"></option>
+              </select>
+              <input type="text" id="fifoQty" style="width:100px;" />
+              <input type="date" id="fifoExp" required />
+              <button type="submit" class="btn btn-primary btn-sm" data-i18n="fifo.addBtn"></button>
+            </form>
+          </div>
+        </div>
+
+        <!-- 7. CHECKLIST -->
+        <div class="tool-panel" id="panel-checklist">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+              <div>
+                <strong style="font-size:1.05rem;" data-i18n="check.title"></strong>
+                <div class="mono" style="font-size:0.79rem;color:var(--text-muted);margin-top:2px;" id="checkStats"></div>
+              </div>
+              <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="checkPrintBtn" data-i18n="check.print"></button>
+                <button type="button" class="btn btn-secondary btn-sm" id="checkResetBtn" data-i18n="check.reset"></button>
+              </div>
+            </div>
+            <div class="bar-track" style="margin-bottom:15px;"><div class="bar-seg-b" id="checkProgressBar" style="width:0%"></div></div>
+            <div class="filter-row no-print" id="checkFilters" style="margin-bottom:14px;"></div>
+            <div style="display:flex;flex-direction:column;gap:8px;" id="checklistContainer"></div>
+            <form class="add-item-form no-print" id="addCheckForm">
+              <input type="text" id="addCheckInput" required />
+              <button type="submit" class="btn btn-primary btn-sm" data-i18n="check.addBtn"></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: GEAR MATRIX -->
+    <section class="view" id="view-gear">
+      <div style="padding-top:28px;">
+        <span class="eyebrow" data-i18n="gear.eyebrow"></span>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="gear.title"></h2>
+            <p class="section-desc" data-i18n="gear.desc"></p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="filter-row" id="gearCatFilters"></div>
+          <div class="filter-row" id="gearVerdictFilters"></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="gear.thItem"></th>
+                <th data-i18n="gear.thCat"></th>
+                <th data-i18n="gear.thVerdict"></th>
+                <th data-i18n="gear.thReason"></th>
+                <th data-i18n="gear.thAlt"></th>
+              </tr>
+            </thead>
+            <tbody id="gearBody"></tbody>
+          </table>
+        </div>
+        <p style="font-size:0.79rem;color:var(--text-dim);margin-top:12px;" data-i18n="gear.disclaimer"></p>
+      </div>
+    </section>
+
+    <!-- VIEW 5: COMMUNITY FEEDBACK + ON-DEMAND TRANSLATION -->
+    <section class="view" id="view-community">
+      <div style="padding-top:28px;">
+        <span class="eyebrow" data-i18n="comm.eyebrow"></span>
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="comm.title"></h2>
+            <p class="section-desc" data-i18n="comm.desc"></p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="https://www.youtube.com/channel/UCnwtJooAivVvozXNX2FHxjA" target="_blank" rel="noopener" data-i18n="comm.ytBtn"></a>
+        </div>
+
+        <div class="tool-grid">
+          <div>
+            <div class="toolbar" style="margin-bottom:14px;">
+              <div class="filter-row" id="commFilters"></div>
+            </div>
+            <div class="comment-list" id="commentList"></div>
+          </div>
+
+          <div class="result-box">
+            <h3 style="margin:0;font-size:1.05rem;" data-i18n="comm.formTitle"></h3>
+            <p style="margin:0;font-size:0.83rem;color:var(--text-muted);" data-i18n="comm.formDesc"></p>
+            <form id="commentForm">
+              <div class="field">
+                <label for="cmAuthor" data-i18n="comm.fName"></label>
+                <input type="text" id="cmAuthor" required />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="cmTag" data-i18n="comm.fTag"></label>
+                  <select id="cmTag">
+                    <option value="test"></option>
+                    <option value="topic"></option>
+                    <option value="errata"></option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cmLang" data-i18n="comm.fLang"></label>
+                  <select id="cmLang">
+                    <option value="zh-Hant">繁體中文</option>
+                    <option value="zh-Hans">简体中文</option>
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cmText" data-i18n="comm.fText"></label>
+                <textarea id="cmText" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm" style="width:100%;" data-i18n="comm.submitBtn"></button>
+            </form>
+            <div class="callout callout-ok" data-i18n="comm.archNote"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: ABOUT + AGENT WORKFLOW -->
+    <section class="view" id="view-about">
+      <div style="padding-top:28px;">
+        <span class="eyebrow" data-i18n="about.eyebrow"></span>
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card">
+            <h2 class="section-title" style="margin-bottom:14px;" data-i18n="about.title"></h2>
+            <blockquote class="manifesto-quote" data-i18n="about.quote"></blockquote>
+            <p style="color:var(--text-muted);margin:0 0 12px;" data-i18n="about.p1"></p>
+            <p style="color:var(--text-muted);margin:0 0 20px;" data-i18n="about.p2"></p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a class="btn btn-primary btn-sm" href="https://www.youtube.com/channel/UCnwtJooAivVvozXNX2FHxjA" target="_blank" rel="noopener" data-i18n="about.subBtn"></a>
+              <button type="button" class="btn btn-secondary btn-sm no-print" id="aboutPrintBtn" data-i18n="about.printBtn"></button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px;font-size:1.08rem;" data-i18n="about.i18nTitle"></h3>
+            <p style="color:var(--text-muted);font-size:0.88rem;margin:0;" data-i18n="about.i18nDesc"></p>
+            <div class="i18n-grid">
+              <div class="i18n-item"><strong>zh-Hant · 繁體中文</strong><span data-i18n="about.l1"></span></div>
+              <div class="i18n-item"><strong>zh-Hans · 简体中文</strong><span data-i18n="about.l2"></span></div>
+              <div class="i18n-item"><strong>en · English</strong><span data-i18n="about.l3"></span></div>
+              <div class="i18n-item"><strong>es · Español</strong><span data-i18n="about.l4"></span></div>
+            </div>
+            <div class="callout callout-ok" style="margin-top:14px;" data-i18n="about.i18nTip"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow" style="margin-bottom:6px;">AUTOMATION // DATA-FIRST WORKFLOW</span>
+          <h3 style="margin:0 0 6px;font-size:1.15rem;" data-i18n="agent.title"></h3>
+          <p style="margin:0;color:var(--text-muted);font-size:0.9rem;" data-i18n="agent.desc"></p>
+          <div class="pipeline-steps">
+            <div class="pipeline-step">
+              <div class="step-num">STEP 01</div>
+              <div class="step-title" data-i18n="agent.s1t"></div>
+              <p class="step-desc" data-i18n="agent.s1d"></p>
+            </div>
+            <div class="pipeline-step">
+              <div class="step-num">STEP 02</div>
+              <div class="step-title" data-i18n="agent.s2t"></div>
+              <p class="step-desc" data-i18n="agent.s2d"></p>
+            </div>
+            <div class="pipeline-step">
+              <div class="step-num">STEP 03</div>
+              <div class="step-title" data-i18n="agent.s3t"></div>
+              <p class="step-desc" data-i18n="agent.s3d"></p>
+            </div>
+          </div>
+          <div class="callout callout-warn" style="margin-top:14px;" data-i18n="agent.safety"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-i18n="footer.copy"></div>
+      <div class="mono" style="font-size:0.74rem;" data-i18n="footer.note"></div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="briefModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="badge badge-accent" id="modalCode"></span>
+            <span class="badge badge-neutral" id="modalCat"></span>
+            <span class="mono" style="font-size:0.74rem;color:var(--text-dim);" id="modalMeta"></span>
+          </div>
+          <h3 class="modal-title" id="modalTitle"></h3>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <p style="margin:0;color:var(--text-muted);" id="modalSummary"></p>
+      <div class="modal-section-title" data-i18n="modal.takeaways"></div>
+      <ul class="modal-list" id="modalBullets"></ul>
+      <div class="modal-section-title" data-i18n="modal.actions"></div>
+      <ul class="modal-list" id="modalSteps"></ul>
+      <div class="modal-actions">
+        <a class="btn btn-primary btn-sm" id="modalYoutube" target="_blank" rel="noopener" data-i18n="modal.watchBtn"></a>
+        <button type="button" class="btn btn-secondary btn-sm" id="modalToolBtn" style="display:none;"></button>
+        <button type="button" class="btn btn-secondary btn-sm" id="modalFeedbackBtn" data-i18n="modal.feedbackBtn"></button>
+        <button type="button" class="btn btn-secondary btn-sm" id="modalPrintBtn" data-i18n="modal.printBtn"></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const CHANNEL_URL = 'https://www.youtube.com/channel/UCnwtJooAivVvozXNX2FHxjA';
+      const K_LANG = 'rock_lang_v2';
+      const K_THEME = 'rock_theme_v2';
+      const K_CHECK = 'rock_check_v2';
+      const K_FIFO = 'rock_fifo_v2';
+      const K_COMMS = 'rock_comms_v2';
+      const K_COMMENTS = 'rock_comments_v2';
+
+      function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+      function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+      function safeDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+      function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+
+      /* ========= 4-LANGUAGE DICTIONARY ========= */
+      const I18N = {
+        'zh-Hant': {
+          docTitle: '生存狂-Rock | 城市安全屋檔案館',
+          brand: '生存狂-Rock',
+          nav: { home: '總覽', archive: '知識庫', tools: '實戰工具箱', gear: '裝備避坑榜', community: '實測互動', about: '關於 / 架構' },
+          status: { auto: '已自動偵測為繁體中文（免連網詞庫，隨時可切換）', manual: '目前語言：繁體中文（已記住偏好）', resetAuto: '恢復自動偵測' },
+          hero: {
+            eyebrow: 'FIELD MANUAL // 城市安全屋實戰檔案',
+            title: '不哄人、不拍爽片。\n生存，從思維開始。',
+            desc: '整合頻道四大生存支柱與城市硬核技能：7 款離線實用工具、裝備避坑矩陣、影片知識檔案，以及附帶「一鍵翻譯」的實測反饋互動區。',
+            ctaPrimary: '進入 7 大實戰工具', ctaCommunity: '查看實測互動區', ctaSecondary: '前往 YouTube',
+            m1: 'YouTube 訂閱', m2: '單片最高觀看', m3: '離線實戰工具', m4: '內建支援語言'
+          },
+          featured: {
+            badge: '爆款精選',
+            title: '避開城市末日裝備陷阱！高價戶外電源是救命還是智商稅？',
+            desc: '先算清楚真實負載、逆變損耗與太陽能回充效率，再決定要花多少錢。',
+            cat: '裝備與電力', btnCalc: '打開用電＋太陽能計算', btnBrief: '閱讀重點摘要'
+          },
+          pillars: {
+            title: '四大核心生存支柱', desc: '對應頻道播放清單與實戰筆記，點擊即可進入篩選後的知識檔案。', viewAll: '查看全部檔案',
+            items: [
+              { id: 'comms', code: '01', name: '通訊與情報獲取', desc: '無線電信號靜默、偽裝邏輯，以及百元自建 LoRa / Meshtastic 離線加密通訊網路。' },
+              { id: 'water', code: '02', name: '水資源與醫療衛生', desc: '停水狀況下的儲水、取水、過濾消毒與基礎衛生防線建立。' },
+              { id: 'food', code: '03', name: '食物生產與保存', desc: '城市屯糧心理準備、乾燥儲存、烘乾機運用與無電保存兩年肉醬罐頭。' },
+              { id: 'gear', code: '04', name: '城市裝備與硬核技能', desc: '拆解戶外電源與高價裝備陷阱，並掌握狹小空間室內製皮等自給技能。' }
+            ]
+          },
+          quickTools: {
+            title: '七大離線實戰工具箱', desc: '涵蓋電源與太陽能、水糧、消毒、罐頭自檢、LoRa 通聯卡、FIFO 輪換與避難清單。', viewAll: '展開全部工具', open: '開啟工具 →',
+            items: [
+              { tool: 'power', tag: 'PWR', title: '用電＋太陽能補能評估', desc: '計算停電所需容量、太陽能板回充天數與加熱電器陷阱。' },
+              { tool: 'disinfect', tag: 'H2O', title: '應急飲水消毒換算', desc: '依水量、濁度與海拔計算煮沸時間或漂白水參考滴數／mL。' },
+              { tool: 'food', tag: 'CAN', title: '食物保存與罐頭紅線自檢', desc: '低酸／高酸保存條件速查，搭配開罐前風險一票否決。' },
+              { tool: 'comms', tag: 'RF', title: '通訊頻段與家庭通聯卡', desc: '區域 LoRa 參考頻段查詢＋可編輯一鍵列印紙本通聯卡。' },
+              { tool: 'fifo', tag: 'FIFO', title: '物資輪換保質期追蹤', desc: '本地記錄到期日，自動標紅已過期與 90 天內需輪換物資。' },
+              { tool: 'checklist', tag: 'CHK', title: '安全屋 / 避難包檢核表', desc: '勾選自動存檔、自訂新增物資與一鍵列印。' }
+            ]
+          },
+          archive: {
+            eyebrow: 'DOSSIER // 影片知識檔案', title: '實戰知識庫',
+            desc: '原則：1 支影片＝1 張可搜尋、可列印的速查檔案。未來可由 Gemini Agent 自動生成草稿更新。',
+            searchPlaceholder: '搜尋主題、Meshtastic、罐頭、電源…', all: '全部', empty: '找不到符合條件的檔案。', readMore: '開啟檔案 →'
+          },
+          tools: {
+            eyebrow: 'UTILITY // 純前端離線運算', title: '實戰工具箱',
+            desc: '所有計算、通聯卡、FIFO 與勾選進度僅保存在你的裝置瀏覽器中，不上傳伺服器。',
+            tabPower: '用電＋太陽能', tabWater: '儲水屯糧', tabDisinfect: '飲水消毒',
+            tabFood: '保存與罐頭自檢', tabComms: '通訊與通聯卡', tabFifo: 'FIFO 輪換', tabChecklist: '檢核清單'
+          },
+          power: {
+            daysLabel: '預計停電天數', effLabel: '電芯與逆變綜合效率', devicesLabel: '勾選關鍵設備並調整每日使用時數', hrsUnit: '小時/天',
+            solarTitle: '折疊太陽能板補能估算（選填）', solarWatts: '太陽能板標稱功率 (W)', solarHours: '有效日照時數 (h/天)',
+            resCapacity: '建議最小標稱容量', resDaily: '每日淨用電', resPeak: '同時峰值功率', resSolar: '每日預估回充 (72%)',
+            resRecharge: '從空電充飽天數', resBudget: '合理參考預算 (USD)', daysSuffix: '天',
+            advOk: '負載配置務實理性。優先保障通訊、照明與低功耗設備，才符合城市安全屋性價比原則。',
+            advWarn: '注意：總容量超過 2,000Wh。建議考慮磷酸鐵鋰模組化電源＋折疊太陽能板，或改用燃氣替代。',
+            advHeat: '⚠️ 智商稅警戒：偵測到高功率加熱電器！用電池硬燒熱水極易榨乾容量，改用卡式爐更划算。',
+            advSelf: ' ✅ 日照回充大於每日消耗，晴天條件下可實現基礎自給循環。'
+          },
+          wf: {
+            adults: '成人人數', kids: '兒童人數', days: '儲備天數', climate: '氣候環境',
+            climateNormal: '一般溫帶 / 室內', climateHot: '高溫炎熱 / 高活動量',
+            resWaterTotal: '建議總儲水量', drinkPrefix: '飲用', utilPrefix: '煮食／衛生',
+            resJugs: '5L 水桶約需', resKcal: '總熱量需求 (kcal)', resGrain: '乾糧基準 (kg)', resCans: '肉醬/蛋白罐頭建議',
+            tipShort: '72 小時是黃金自救窗口，先備齊瓶裝水、即食熱量與基礎濾水手段。',
+            tipLong: '超過 14 天儲備需搭配「FIFO 先進先出輪換」與無電保存方案（乾燥儲存、滅菌罐頭）。'
+          },
+          dis: {
+            litersLabel: '待處理水量 (L)', clarityLabel: '原水濁度', clear: '清澈透明', cloudy: '渾濁／有懸浮物',
+            methodLabel: '消毒方式', mBoil: '煮沸殺菌（首選）', mBleach6: '無香漂白水 5.25%–6%', mBleach8: '無香濃縮漂白水 8.25%',
+            altLabel: '所在海拔', altLow: '< 2,000m（平地／多數城市）', altHigh: '≥ 2,000m（高原地區）',
+            safetyWarn: '⚠️ 僅作緊急應變參考：化學消毒必須使用「無香、非濃縮防潑濺、無額外添加劑」的純次氯酸鈉漂白水，不可取代對化學污染與重金屬的過濾。',
+            boilLbl: '建議持續滾沸時間', bleachLbl: '參考滴數（標準滴管）', resWait: '靜置／冷卻時間', resMeasure: '大水量毫升數參考',
+            minUnit: '分鐘', dropsUnit: '滴', waitCool: '加蓋冷卻後飲用', waitChem: '30 分鐘（無微氯味補 1 次再等 15m）',
+            stepFilter: '先用乾淨紗布／咖啡濾紙預過濾雜質，再進行消毒。',
+            stepBoil1: '水大滾（持續劇烈冒氣泡）後開始計時。',
+            stepBoil2: '冷卻時加蓋密封，避免二次污染。',
+            stepChem1: '均勻攪拌並靜置至少 30 分鐘。',
+            stepChem2: '靜置後應聞到極淡的氯味；若完全無味可補加等量再等 15 分鐘。',
+            stepChem3: '不建議長期單獨用於嬰幼兒或有化學污染疑慮的水源。'
+          },
+          foodRef: {
+            title: '食物保存方法與期限速查表', desc: '參考數值依陰涼、乾燥、避光條件估算，實際以密封與環境溫濕度為準。',
+            thType: '食材類別', thMethod: '推薦保存法', thShelf: '參考期限', thRisk: '安全關鍵', all: '全部'
+          },
+          canCheck: {
+            title: '開罐前安全紅線自檢（一票否決）', desc: '肉醬等低酸罐頭開罐前逐項確認，勾選任何一項即視為高風險：',
+            safeMsg: '目前未發現異常外觀紅線。仍建議聞味確認，有疑慮寧可丟棄勿冒險。',
+            dangerMsg: '⛔ 高風險警戒：已勾選 {n} 項紅線！請立即密封丟棄，切勿品嚐，肉毒桿菌毒素無色無味且極具危險性。'
+          },
+          comms: {
+            bandTitle: '常見 LoRa / Meshtastic 區域參考頻段', regionBandLbl: '參考免執照 ISM 頻段',
+            lawNote: '※ 頻段資訊僅作快速參考，通電與發射前請務必確認當地最新無線電法規，並先裝好天線避免燒毀模組。',
+            formTitle: '編輯家庭紙本通聯卡（本地保存）', fPrimary: '主用頻道／頻率', fBackup: '備用頻率／方式',
+            fWindow: '每日通聯時窗', fCallsign: '呼號／家庭暗語', fRally: '失聯集合點（A / B）',
+            cardTitle: '緊急離線通聯卡', printBtn: '列印通聯卡',
+            opsecTip: '靜默原則：接收（RX）優先，發射（TX）簡短且定時；隨身放一份紙本，比多買一隻對講機更可靠。'
+          },
+          fifo: {
+            title: '家庭物資輪換追蹤器（FIFO 先進先出）', desc: '記錄到期日，自動按急迫順序排列。建議先吃快過期的，補買新的往後放。',
+            thItem: '物資名稱', thCat: '分類', thQty: '數量', thExpiry: '到期日', thStatus: '狀態',
+            addBtn: '新增記錄', phName: '例如：5L 桶裝水、肉醬罐頭…', phQty: '例如：6 罐',
+            expired: '已過期 {d} 天', soon: '剩 {d} 天（輪換）', safe: '剩 {d} 天', del: '刪除',
+            bExpired: '已過期：{n}', bSoon: '90天內：{n}', bTotal: '總項數：{n}'
+          },
+          check: {
+            title: '城市安全屋 / 72H 避難包檢核清單', reset: '重設勾選', print: '列印清單',
+            addPlaceholder: '新增自訂物資（例如：備用眼鏡、小額現金）…', addBtn: '新增項目',
+            progress: '已完成 {done} / {total} 項（{pct}%）', all: '全部'
+          },
+          gear: {
+            eyebrow: 'MATRIX // 實測與避坑視角', title: '裝備避坑榜',
+            desc: '以「實際效用 ÷ 花費」評估常見生存裝備，避免被恐慌行銷收割。',
+            thItem: '裝備類型', thCat: '領域', thVerdict: '結論', thReason: '核心邏輯與避坑重點', thAlt: '務實／平替方案',
+            allCat: '全部領域', allVerdict: '全部結論', vOk: '推薦', vWarn: '謹慎', vBad: '智商稅',
+            disclaimer: '※ 註：本表格為結構展示範例，正式版由 gear.json 管理，可直接擴充型號與聯盟連結。'
+          },
+          comm: {
+            eyebrow: 'COMMUNITY // 實測反饋與選題投稿', title: '網友實測互動區',
+            desc: '不搞水聊，專收真實數據反饋、勘誤與下期選題。外語留言支援像 YouTube 一樣的「一鍵翻譯成當前語言」。',
+            ytBtn: '前往 YouTube 評論區', all: '全部',
+            tags: { test: '實測反饋', topic: '選題投稿', errata: '勘誤補充' },
+            translateBtn: '翻譯成繁體中文', showOrigBtn: '查看原文', translatedTag: '已翻譯自',
+            demoNewNote: '（預覽說明：你剛發布的本機留言，在正式上線接 Cloudflare Workers 翻譯接口後即可即時多語翻譯。）',
+            formTitle: '提交實測數據 / 選題投稿', formDesc: '留言在預覽版中僅保存於你的瀏覽器；正式版經防機器人驗證與審核後上牆。',
+            fName: '暱稱 / 呼號', fTag: '類型', fLang: '留言語言', fText: '內容（如設備實測 Wh、地區頻段或想測的裝備）',
+            phName: '例如：Taipei_Prepper', phText: '寫下你的實測數據或問題…', submitBtn: '發布到預覽互動區',
+            archNote: '架構建議：正式站採「按需點擊才翻譯＋結果快取」設計，API Key 放後端 Worker，每月個人站流量幾乎零成本。'
+          },
+          about: {
+            eyebrow: 'PROFILE // 頻道理念', title: '關於 生存狂-Rock',
+            quote: '「我們不僅討論如何活下去，還討論為什麼而活。生存，從思維開始！」',
+            p1: '頻道專注探討都會叢林與極端環境下的務實生存之道——心理準備、食物保存、飲水淨化、離線通訊與城市安全屋技能。',
+            p2: '這個網站把高密度影片內容沉澱成可查詢、可計算、可列印、斷網也能開的數位野外手冊。',
+            subBtn: '訂閱 @生存狂-Rock', printBtn: '列印此頁',
+            i18nTitle: '四語離線詞庫架構', i18nDesc: '進站自動偵測瀏覽器語言，內建人工校對級四語詞庫：',
+            l1: '台／港／澳預設載入', l2: '大陸／星馬華語預設載入', l3: '國際英語受眾', l4: '西語系受眾',
+            i18nTip: '固定內容用靜態 JSON（精準、離線、SEO 好）；網友動態留言則按需點擊呼叫翻譯並快取結果。'
+          },
+          agent: {
+            title: 'Gemini Agent 半自動內容維護流程（零伺服器）',
+            desc: '資料與畫面分離：將內容拆成 data/videos.json、data/gear.json、data/i18n/，你發片後幾乎不用手動改網頁。',
+            s1t: '偵測新影片', s1d: '發片後丟連結/字幕給 Agent，或由 GitHub Actions 每天定時掃描頻道免費 RSS Feed。',
+            s2t: '生成四語 JSON 草稿', s2d: '自動提煉重點、避坑點、建議步驟與繁/簡/英/西四語翻譯，提一個 PR 草稿而不改網頁代碼。',
+            s3t: '1 分鐘審核上線', s3d: '你快速確認數字、安全條件與結論後點 Merge，Cloudflare Pages / Vercel 自動重新部署。',
+            safety: '⚠️ 為什麼保留 1 分鐘人工審核？因為罐頭滅菌、飲水消毒配比、無線電法規與裝備評價涉及真實安全與品牌公信力，不可盲發。'
+          },
+          modal: { takeaways: '核心重點與避坑結論', actions: '建議執行步驟', watchBtn: '前往 YouTube 觀看', feedbackBtn: '去互動區反饋', printBtn: '列印此檔案' },
+          footer: { copy: '© 2026 生存狂-Rock｜城市安全屋檔案館（完整互動預覽）', note: 'PURE HTML · 7 TOOLS · 4-LANG I18N · ZERO TRACKING' },
+          cats: { comms: '通訊與情報', water: '水資源與醫療', food: '食物保存', gear: '裝備與技能' }
+        },
+
+        'zh-Hans': {
+          docTitle: '生存狂-Rock | 城市安全屋档案馆',
+          brand: '生存狂-Rock',
+          nav: { home: '总览', archive: '知识库', tools: '实战工具箱', gear: '装备避坑榜', community: '实测互动', about: '关于 / 架构' },
+          status: { auto: '已自动检测为简体中文（离线词库，随时可切换）', manual: '当前语言：简体中文（已记住偏好）', resetAuto: '恢复自动检测' },
+          hero: {
+            eyebrow: 'FIELD MANUAL // 城市安全屋实战档案',
+            title: '不哄人、不拍爽片。\n生存，从思维开始。',
+            desc: '整合频道四大生存支柱与城市硬核技能：7 款离线实用工具、装备避坑矩阵、视频知识档案，以及支持“一键翻译”的实测反馈互动区。',
+            ctaPrimary: '进入 7 大实战工具', ctaCommunity: '查看实测互动区', ctaSecondary: '前往 YouTube',
+            m1: 'YouTube 订阅', m2: '单片最高观看', m3: '离线实战工具', m4: '内置支持语言'
+          },
+          featured: {
+            badge: '爆款精选',
+            title: '避开城市末日装备陷阱！高价户外电源是救命还是智商税？',
+            desc: '先算清楚真实负载、逆变损耗与太阳能回充效率，再决定花多少钱。',
+            cat: '装备与电力', btnCalc: '打开用电＋太阳能计算', btnBrief: '阅读重点摘要'
+          },
+          pillars: {
+            title: '四大核心生存支柱', desc: '对应频道播放列表与实战笔记，点击即可进入筛选后的知识档案。', viewAll: '查看全部档案',
+            items: [
+              { id: 'comms', code: '01', name: '通讯与情报获取', desc: '无线电信号静默、伪装逻辑，以及百元自建 LoRa / Meshtastic 离线加密通讯网络。' },
+              { id: 'water', code: '02', name: '水资源与医疗卫生', desc: '停水情况下的储水、取水、过滤消毒与基础卫生防线建立。' },
+              { id: 'food', code: '03', name: '食物生产与保存', desc: '城市囤粮心理准备、干燥储存、烘干机运用与无电保存两年肉酱罐头。' },
+              { id: 'gear', code: '04', name: '城市装备与硬核技能', desc: '拆解户外电源与高价装备陷阱，并掌握狭小空间室内制皮等自给技能。' }
+            ]
+          },
+          quickTools: {
+            title: '七大离线实战工具箱', desc: '涵盖电源与太阳能、水粮、消毒、罐头自检、LoRa 通联卡、FIFO 轮换与避难清单。', viewAll: '展开全部工具', open: '打开工具 →',
+            items: [
+              { tool: 'power', tag: 'PWR', title: '用电＋太阳能补能评估', desc: '计算停电所需容量、太阳能板回充天数与加热电器陷阱。' },
+              { tool: 'disinfect', tag: 'H2O', title: '应急饮水消毒换算', desc: '按水量、浊度与海拔计算煮沸时间或漂白水参考滴数／mL。' },
+              { tool: 'food', tag: 'CAN', title: '食物保存与罐头红线自检', desc: '低酸／高酸保存条件速查，搭配开罐前风险一票否决。' },
+              { tool: 'comms', tag: 'RF', title: '通讯频段与家庭通联卡', desc: '区域 LoRa 参考频段查询＋可编辑一键打印纸质通联卡。' },
+              { tool: 'fifo', tag: 'FIFO', title: '物资轮换保质期追踪', desc: '本地记录到期日，自动标红已过期与 90 天内需轮换物资。' },
+              { tool: 'checklist', tag: 'CHK', title: '安全屋 / 避难包核对清单', desc: '勾选自动存档、自定义新增物资与一键打印。' }
+            ]
+          },
+          archive: {
+            eyebrow: 'DOSSIER // 视频知识档案', title: '实战知识库',
+            desc: '原则：1 支视频＝1 张可搜索、可打印的速查档案。后续可由 Gemini Agent 自动生成草稿更新。',
+            searchPlaceholder: '搜索主题、Meshtastic、罐头、电源…', all: '全部', empty: '找不到符合条件的档案。', readMore: '打开档案 →'
+          },
+          tools: {
+            eyebrow: 'UTILITY // 纯前端离线运算', title: '实战工具箱',
+            desc: '所有计算、通联卡、FIFO 与勾选进度仅保存在你的设备浏览器中，不上传服务器。',
+            tabPower: '用电＋太阳能', tabWater: '储水囤粮', tabDisinfect: '饮水消毒',
+            tabFood: '保存与罐头自检', tabComms: '通讯与通联卡', tabFifo: 'FIFO 轮换', tabChecklist: '核对清单'
+          },
+          power: {
+            daysLabel: '预计停电天数', effLabel: '电芯与逆变综合效率', devicesLabel: '勾选关键设备并调整每日使用时长', hrsUnit: '小时/天',
+            solarTitle: '折叠太阳能板补能估算（选填）', solarWatts: '太阳能板标称功率 (W)', solarHours: '有效日照时长 (h/天)',
+            resCapacity: '建议最小标称容量', resDaily: '每日净用电', resPeak: '同时峰值功率', resSolar: '每日预估回充 (72%)',
+            resRecharge: '从空电充满天数', resBudget: '合理参考预算 (USD)', daysSuffix: '天',
+            advOk: '负载配置务实理性。优先保障通讯、照明与低功耗设备，才符合城市安全屋性价比原则。',
+            advWarn: '注意：总容量超过 2,000Wh。建议考虑磷酸铁锂模块化电源＋折叠太阳能板，或改用燃气替代。',
+            advHeat: '⚠️ 智商税警戒：检测到高功率加热电器！用电池硬烧热水极易榨干容量，改用卡式炉更划算。',
+            advSelf: ' ✅ 日照回充大于每日消耗，晴天条件下可实现基础自给循环。'
+          },
+          wf: {
+            adults: '成人人数', kids: '儿童人数', days: '储备天数', climate: '气候环境',
+            climateNormal: '一般温带 / 室内', climateHot: '高温炎热 / 高活动量',
+            resWaterTotal: '建议总储水量', drinkPrefix: '饮用', utilPrefix: '煮食／卫生',
+            resJugs: '5L 水桶约需', resKcal: '总热量需求 (kcal)', resGrain: '干粮基准 (kg)', resCans: '肉酱/蛋白罐头建议',
+            tipShort: '72 小时是黄金自救窗口，先备齐瓶装水、即食热量与基础滤水手段。',
+            tipLong: '超过 14 天储备需搭配“FIFO 先进先出轮换”与无电保存方案（干燥储存、灭菌罐头）。'
+          },
+          dis: {
+            litersLabel: '待处理水量 (L)', clarityLabel: '原水浊度', clear: '清澈透明', cloudy: '浑浊／有悬浮物',
+            methodLabel: '消毒方式', mBoil: '煮沸杀菌（首选）', mBleach6: '无香漂白水 5.25%–6%', mBleach8: '无香浓缩漂白水 8.25%',
+            altLabel: '所在海拔', altLow: '< 2,000m（平地／多数城市）', altHigh: '≥ 2,000m（高原地区）',
+            safetyWarn: '⚠️ 仅作紧急应变参考：化学消毒必须使用“无香、非浓缩防泼溅、无额外添加剂”的纯次氯酸钠漂白水，不可取代对化学污染与重金属的过滤。',
+            boilLbl: '建议持续滚沸时间', bleachLbl: '参考滴数（标准滴管）', resWait: '静置／冷却时间', resMeasure: '大水量毫升数参考',
+            minUnit: '分钟', dropsUnit: '滴', waitCool: '加盖冷却后饮用', waitChem: '30 分钟（无微氯味补 1 次再等 15m）',
+            stepFilter: '先用干净纱布／咖啡滤纸预过滤杂质，再进行消毒。',
+            stepBoil1: '水大滚（持续剧烈冒气泡）后开始计时。',
+            stepBoil2: '冷却时加盖密封，避免二次污染。',
+            stepChem1: '均匀搅拌并静置至少 30 分钟。',
+            stepChem2: '静置后应闻到极淡的氯味；若完全无味可补加等量再等 15 分钟。',
+            stepChem3: '不建议长期单独用于婴幼儿或有化学污染疑虑的水源。'
+          },
+          foodRef: {
+            title: '食物保存方法与期限速查表', desc: '参考数值按阴凉、干燥、避光条件估算，实际以密封与环境温湿度为准。',
+            thType: '食材类别', thMethod: '推荐保存法', thShelf: '参考期限', thRisk: '安全关键', all: '全部'
+          },
+          canCheck: {
+            title: '开罐前安全红线自检（一票否决）', desc: '肉酱等低酸罐头开罐前逐项确认，勾选任何一项即视为高风险：',
+            safeMsg: '目前未发现异常外观红线。仍建议闻味确认，有疑虑宁可丢弃勿冒险。',
+            dangerMsg: '⛔ 高风险警戒：已勾选 {n} 项红线！请立即密封丢弃，切勿品尝，肉毒杆菌毒素无色无味且极具危险性。'
+          },
+          comms: {
+            bandTitle: '常见 LoRa / Meshtastic 区域参考频段', regionBandLbl: '参考免执照 ISM 频段',
+            lawNote: '※ 频段信息仅作快速参考，通电与发射前请务必确认当地最新无线电法规，并先装好天线避免烧毁模块。',
+            formTitle: '编辑家庭纸质通联卡（本地保存）', fPrimary: '主用频道／频率', fBackup: '备用频率／方式',
+            fWindow: '每日通联时窗', fCallsign: '呼号／家庭暗语', fRally: '失联集合点（A / B）',
+            cardTitle: '紧急离线通联卡', printBtn: '打印通联卡',
+            opsecTip: '静默原则：接收（RX）优先，发射（TX）简短且定时；随身放一份纸质，比多买一只对讲机更可靠。'
+          },
+          fifo: {
+            title: '家庭物资轮换追踪器（FIFO 先进先出）', desc: '记录到期日，自动按急迫顺序排列。先吃快过期的，新买的往后放。',
+            thItem: '物资名称', thCat: '分类', thQty: '数量', thExpiry: '到期日', thStatus: '状态',
+            addBtn: '添加记录', phName: '例如：5L 桶装水、肉酱罐头…', phQty: '例如：6 罐',
+            expired: '已过期 {d} 天', soon: '剩 {d} 天（轮换）', safe: '剩 {d} 天', del: '删除',
+            bExpired: '已过期：{n}', bSoon: '90天内：{n}', bTotal: '总项数：{n}'
+          },
+          check: {
+            title: '城市安全屋 / 72H 避难包核对清单', reset: '重置勾选', print: '打印清单',
+            addPlaceholder: '新增自定义物资（例如：备用眼镜、小额现金）…', addBtn: '添加条目',
+            progress: '已完成 {done} / {total} 项（{pct}%）', all: '全部'
+          },
+          gear: {
+            eyebrow: 'MATRIX // 实测与避坑视角', title: '装备避坑榜',
+            desc: '以“实际效用 ÷ 花费”评估常见生存装备，避免被恐慌营销收割。',
+            thItem: '装备类型', thCat: '领域', thVerdict: '结论', thReason: '核心逻辑与避坑重点', thAlt: '务实／平替方案',
+            allCat: '全部领域', allVerdict: '全部结论', vOk: '推荐', vWarn: '谨慎', vBad: '智商税',
+            disclaimer: '※ 注：本表格为结构展示示例，正式版由 gear.json 管理，可直接扩充型号与联盟链接。'
+          },
+          comm: {
+            eyebrow: 'COMMUNITY // 实测反馈与选题投稿', title: '网友实测互动区',
+            desc: '不搞水聊，专收真实数据反馈、勘误与下期选题。外语留言支持像 YouTube 一样的“一键翻译成当前语言”。',
+            ytBtn: '前往 YouTube 评论区', all: '全部',
+            tags: { test: '实测反馈', topic: '选题投稿', errata: '勘误补充' },
+            translateBtn: '翻译成简体中文', showOrigBtn: '查看原文', translatedTag: '已翻译自',
+            demoNewNote: '（预览说明：你刚发布的本地留言，在正式上线接 Cloudflare Workers 翻译接口后即可实时多语翻译。）',
+            formTitle: '提交实测数据 / 选题投稿', formDesc: '留言在预览版中仅保存在你的浏览器；正式版经防机器人验证与审核后上墙。',
+            fName: '昵称 / 呼号', fTag: '类型', fLang: '留言语言', fText: '内容（如设备实测 Wh、地区频段或想测的装备）',
+            phName: '例如：SH_Radio_01', phText: '写下你的实测数据或问题…', submitBtn: '发布到预览互动区',
+            archNote: '架构建议：正式站采“按需点击才翻译＋结果缓存”设计，API Key 放后端 Worker，每月个人站流量几乎零成本。'
+          },
+          about: {
+            eyebrow: 'PROFILE // 频道理念', title: '关于 生存狂-Rock',
+            quote: '“我们不仅讨论如何活下去，还讨论为什么而活。生存，从思维开始！”',
+            p1: '频道专注探讨都市丛林与极端环境下的务实生存之道——心理准备、食物保存、饮水净化、离线通讯与城市安全屋技能。',
+            p2: '这个网站把高密度视频内容沉淀成可查询、可计算、可打印、断网也能打开的数字野外手册。',
+            subBtn: '订阅 @生存狂-Rock', printBtn: '打印此页',
+            i18nTitle: '四语离线词库架构', i18nDesc: '进站自动检测浏览器语言，内置术语校准四语词库：',
+            l1: '台／港／澳默认加载', l2: '大陆／新马华语默认加载', l3: '国际英语受众', l4: '西语系受众',
+            i18nTip: '固定内容用静态 JSON（精准、离线、SEO 好）；网友动态留言则按需点击调用翻译并缓存结果。'
+          },
+          agent: {
+            title: 'Gemini Agent 半自动内容维护流程（零服务器）',
+            desc: '数据与界面分离：将内容拆成 data/videos.json、data/gear.json、data/i18n/，发片后几乎不用手动改网页。',
+            s1t: '检测新视频', s1d: '发片后丢链接/字幕给 Agent，或由 GitHub Actions 每天定时扫描频道免费 RSS Feed。',
+            s2t: '生成四语 JSON 草稿', s2d: '自动提炼重点、避坑点、建议步骤与繁/简/英/西四语翻译，提一个 PR 草稿而不改网页代码。',
+            s3t: '1 分钟审核上线', s3d: '你快速确认数字、安全条件与结论后点 Merge，Cloudflare Pages / Vercel 自动重新部署。',
+            safety: '⚠️ 为什么保留 1 分钟人工审核？因为罐头灭菌、饮水消毒配比、无线电法规与装备评价涉及真实安全与品牌公信力，不可盲发。'
+          },
+          modal: { takeaways: '核心重点与避坑结论', actions: '建议执行步骤', watchBtn: '前往 YouTube 观看', feedbackBtn: '去互动区反馈', printBtn: '打印此档案' },
+          footer: { copy: '© 2026 生存狂-Rock｜城市安全屋档案馆（完整互动预览）', note: 'PURE HTML · 7 TOOLS · 4-LANG I18N · ZERO TRACKING' },
+          cats: { comms: '通讯与情报', water: '水资源与医疗', food: '食物保存', gear: '装备与技能' }
+        },
+
+        en: {
+          docTitle: 'Survivalist Rock | Urban Safe-House Field Manual',
+          brand: 'Survivalist Rock',
+          nav: { home: 'Overview', archive: 'Archive', tools: 'Toolkit', gear: 'Gear Matrix', community: 'Feedback', about: 'About / Arch' },
+          status: { auto: 'Auto-detected English (offline dictionary, switch anytime)', manual: 'Language: English (saved locally)', resetAuto: 'Use auto-detect' },
+          hero: {
+            eyebrow: 'FIELD MANUAL // URBAN SAFE-HOUSE ARCHIVE',
+            title: 'No hype. No fearmongering.\nSurvival starts with mindset.',
+            desc: 'Four pragmatic preparedness pillars in one offline-ready manual: 7 practical calculators & cards, gear verdict matrix, concise video briefs, and a multilingual feedback board with one-click translation.',
+            ctaPrimary: 'Open 7 Field Tools', ctaCommunity: 'Community Feedback', ctaSecondary: 'YouTube Channel',
+            m1: 'YouTube Subs', m2: 'Top Video Views', m3: 'Offline Tools', m4: 'Built-in Languages'
+          },
+          featured: {
+            badge: 'BREAKOUT BRIEF',
+            title: 'Avoid Urban Gear Traps: Are Expensive Power Stations Worth It?',
+            desc: 'Calculate real wattage, inverter loss, and solar recharge time before paying a premium for oversized battery banks.',
+            cat: 'Gear & Power', btnCalc: 'Open Power + Solar', btnBrief: 'Read Brief'
+          },
+          pillars: {
+            title: 'Four Core Survival Pillars', desc: 'Mapped directly to the channel’s playlists. Click any pillar to filter the archive.', viewAll: 'View all briefs',
+            items: [
+              { id: 'comms', code: '01', name: 'Comms & Intel', desc: 'Radio discipline, signal silence, and DIY encrypted off-grid LoRa / Meshtastic mesh networks.' },
+              { id: 'water', code: '02', name: 'Water & Medical', desc: 'Emergency storage, sourcing, filtration, disinfection, and sanitation when taps run dry.' },
+              { id: 'food', code: '03', name: 'Food Preservation', desc: 'Urban pantry mindset, dry storage, dehydrating, and 2-year power-free canned meat sauce.' },
+              { id: 'gear', code: '04', name: 'Gear & Urban Skills', desc: 'Debunk power station hype and learn compact indoor crafts like leatherworking.' }
+            ]
+          },
+          quickTools: {
+            title: '7 Offline Practical Tools', desc: 'Power & solar, water & rations, disinfection, canning safety, LoRa card, FIFO tracker, and checklist.', viewAll: 'Open full toolkit', open: 'Open tool →',
+            items: [
+              { tool: 'power', tag: 'PWR', title: 'Power + Solar Evaluator', desc: 'Estimate true Wh capacity, solar recharge days, and heating-load traps.' },
+              { tool: 'disinfect', tag: 'H2O', title: 'Water Disinfection Calc', desc: 'Boiling time by altitude or unscented bleach reference drops / mL.' },
+              { tool: 'food', tag: 'CAN', title: 'Food & Canning Red-Flags', desc: 'Storage reference table plus interactive before-opening safety veto.' },
+              { tool: 'comms', tag: 'RF', title: 'Comms & Contact Card', desc: 'Regional LoRa bands plus editable printable family comms sheet.' },
+              { tool: 'fifo', tag: 'FIFO', title: 'FIFO Expiry Tracker', desc: 'Local shelf-life log flagging expired and <90-day rotation items.' },
+              { tool: 'checklist', tag: 'CHK', title: 'Safe-House Checklist', desc: 'Local save, custom items, and clean print layout.' }
+            ]
+          },
+          archive: {
+            eyebrow: 'DOSSIER // VIDEO KNOWLEDGE BASE', title: 'Field Archive',
+            desc: 'One video = one searchable, printable quick-reference brief. Designed for semi-automated Gemini Agent updates.',
+            searchPlaceholder: 'Search Meshtastic, canning, power…', all: 'All', empty: 'No matching briefs.', readMore: 'Open brief →'
+          },
+          tools: {
+            eyebrow: 'UTILITY // LOCAL OFFLINE MATH', title: 'Survival Toolkit',
+            desc: 'All calculations, contact cards, FIFO entries, and checklists stay strictly inside your browser.',
+            tabPower: 'Power + Solar', tabWater: 'Water & Rations', tabDisinfect: 'Disinfection',
+            tabFood: 'Food & Canning', tabComms: 'Comms Card', tabFifo: 'FIFO Tracker', tabChecklist: 'Checklist'
+          },
+          power: {
+            daysLabel: 'Outage Duration (Days)', effLabel: 'Battery & Inverter Net Efficiency', devicesLabel: 'Select essential loads and daily runtime', hrsUnit: 'hrs/day',
+            solarTitle: 'Folding Solar Recharge Estimate (Optional)', solarWatts: 'Solar Panel Rating (W)', solarHours: 'Peak Sun Hours (h/day)',
+            resCapacity: 'Minimum Rated Capacity', resDaily: 'Daily Net Usage', resPeak: 'Concurrent Peak Load', resSolar: 'Est. Daily Harvest (72%)',
+            resRecharge: 'Empty-to-Full Days', resBudget: 'Typical Fair Budget (USD)', daysSuffix: 'days',
+            advOk: 'Pragmatic load profile. Prioritizing comms, lighting, and low-draw gear maximizes urban resilience per dollar.',
+            advWarn: 'Note: Exceeds 2,000Wh. Consider modular LiFePO4 + folding solar or shift heavy loads to fuel.',
+            advHeat: '⚠️ Hype Trap Warning: High-wattage heating appliance detected! Use a butane stove instead of draining batteries.',
+            advSelf: ' ✅ Solar harvest exceeds daily load—sustainable cycle on sunny days.'
+          },
+          wf: {
+            adults: 'Adults', kids: 'Children', days: 'Preparedness Days', climate: 'Climate / Activity',
+            climateNormal: 'Temperate / Indoors', climateHot: 'Hot Weather / High Activity',
+            resWaterTotal: 'Recommended Total Water', drinkPrefix: 'Drinking', utilPrefix: 'Cooking / Hygiene',
+            resJugs: '5L Jugs Needed', resKcal: 'Total Energy (kcal)', resGrain: 'Dry Grain Baseline', resCans: 'Meat / Protein Jars',
+            tipShort: '72 hours is the critical stabilization window: secure potable water, no-cook calories, and basic filtration first.',
+            tipLong: 'Beyond 14 days, pair FIFO rotation with power-free storage (dry staples, safe pressure canning).'
+          },
+          dis: {
+            litersLabel: 'Water Volume (L)', clarityLabel: 'Clarity', clear: 'Clear', cloudy: 'Cloudy / Particulates',
+            methodLabel: 'Method', mBoil: 'Rolling Boil (Preferred)', mBleach6: 'Unscented Bleach 5.25%–6%', mBleach8: 'Unscented Bleach 8.25%',
+            altLabel: 'Elevation', altLow: '< 2,000m (Low / Most Cities)', altHigh: '≥ 2,000m (High Altitude)',
+            safetyWarn: '⚠️ Emergency reference only: chemical disinfection must use plain, unscented sodium hypochlorite bleach (no splash-less/additives) and does NOT remove heavy metals or chemical spills.',
+            boilLbl: 'Rolling Boil Duration', bleachLbl: 'Reference Drops (Dropper)', resWait: 'Wait / Cool Time', resMeasure: 'Volume Measure (mL)',
+            minUnit: 'min', dropsUnit: 'drops', waitCool: 'Cool covered before drinking', waitChem: '30 min (if no faint odor, repeat once)',
+            stepFilter: 'Pre-filter cloudy water through clean cloth or coffee filter first.',
+            stepBoil1: 'Start timer only after water reaches a vigorous rolling boil.',
+            stepBoil2: 'Keep covered while cooling to prevent recontamination.',
+            stepChem1: 'Stir well and let stand at least 30 minutes.',
+            stepChem2: 'Should smell faintly of chlorine; if not, repeat dose once and wait 15 more min.',
+            stepChem3: 'Not recommended as sole long-term treatment if chemical contamination is suspected.'
+          },
+          foodRef: {
+            title: 'Food Preservation Quick Reference', desc: 'Reference estimates assume cool, dry, dark storage. Always verify seals and ambient humidity.',
+            thType: 'Food Category', thMethod: 'Recommended Method', thShelf: 'Ref. Shelf Life', thRisk: 'Safety Key', all: 'All'
+          },
+          canCheck: {
+            title: 'Before-Opening Canning Red-Flag Check', desc: 'Verify low-acid jars (like meat sauce) before opening. Checking ANY single flag means discard:',
+            safeMsg: 'No visual red flags selected. Still check aroma carefully—when in doubt, throw it out.',
+            dangerMsg: '⛔ HIGH RISK: {n} red flag(s) detected! Seal and discard immediately. Never taste—botulinum toxin is odorless and deadly.'
+          },
+          comms: {
+            bandTitle: 'Common Regional LoRa / Meshtastic Bands', regionBandLbl: 'Reference Unlicensed ISM Band',
+            lawNote: '※ Reference only—always confirm local radio laws before transmitting, and attach an antenna before powering on.',
+            formTitle: 'Printable Family Comms Card (Saved Locally)', fPrimary: 'Primary Channel / Freq', fBackup: 'Backup Freq / Mode',
+            fWindow: 'Daily Contact Window', fCallsign: 'Callsign / Codeword', fRally: 'Rally Points (A / B)',
+            cardTitle: 'Emergency Off-Grid Comms Card', printBtn: 'Print Card',
+            opsecTip: 'OPSEC rule: passive listening first, brief scheduled transmissions. Paper beats another spare radio.'
+          },
+          fifo: {
+            title: 'Household FIFO Expiry Tracker', desc: 'Log expiration dates and rotate oldest stock first. Sorted automatically by urgency.',
+            thItem: 'Item', thCat: 'Pillar', thQty: 'Qty', thExpiry: 'Expiry Date', thStatus: 'Status',
+            addBtn: 'Add item', phName: 'e.g., 5L Water, Meat Sauce Jars…', phQty: 'e.g., 6 jars',
+            expired: 'Expired {d}d ago', soon: '{d}d left (rotate)', safe: '{d}d left', del: 'Remove',
+            bExpired: 'Expired: {n}', bSoon: '<90d: {n}', bTotal: 'Total: {n}'
+          },
+          check: {
+            title: 'Urban Safe-House / 72H Bag Checklist', reset: 'Reset checks', print: 'Print list',
+            addPlaceholder: 'Add custom item (e.g., spare glasses, small bills)…', addBtn: 'Add item',
+            progress: '{done} / {total} completed ({pct}%)', all: 'All'
+          },
+          gear: {
+            eyebrow: 'MATRIX // TESTED PERSPECTIVE', title: 'Gear Verdict Matrix',
+            desc: 'Scoring survival gear by real utility per dollar—no sponsored panic buying.',
+            thItem: 'Gear Category', thCat: 'Pillar', thVerdict: 'Verdict', thReason: 'Core Logic & Pitfalls', thAlt: 'Pragmatic / DIY Alternative',
+            allCat: 'All Pillars', allVerdict: 'All Verdicts', vOk: 'Recommended', vWarn: 'Caution', vBad: 'Overpriced Trap',
+            disclaimer: 'Note: Sample V2 matrix. In production, managed cleanly via gear.json with real test specs & links.'
+          },
+          comm: {
+            eyebrow: 'COMMUNITY // FIELD REPORTS & TOPICS', title: 'Field Feedback Board',
+            desc: 'No fluff chat—focused on real measurements, errata, and topic requests. Foreign comments include YouTube-style one-click translation.',
+            ytBtn: 'YouTube Comments', all: 'All',
+            tags: { test: 'Field Test', topic: 'Topic Idea', errata: 'Errata' },
+            translateBtn: 'Translate to English', showOrigBtn: 'See original', translatedTag: 'Translated from',
+            demoNewNote: '(Preview note: your new local submission will gain live translation once wired to Cloudflare Workers in production.)',
+            formTitle: 'Submit Field Data / Topic Request', formDesc: 'Stored locally in this preview. Production uses Turnstile anti-spam + quick moderation.',
+            fName: 'Handle / Callsign', fTag: 'Type', fLang: 'Language', fText: 'Details (tested Wh, regional band, gear request)',
+            phName: 'e.g., AustinPrepper', phText: 'Share tested numbers or a question…', submitBtn: 'Post to Preview Board',
+            archNote: 'Cost-smart design: on-demand click-to-translate + KV caching behind a Cloudflare Worker keeps API costs near $0.'
+          },
+          about: {
+            eyebrow: 'PROFILE // CHANNEL PHILOSOPHY', title: 'About Survivalist Rock',
+            quote: '“We don’t just talk about how to survive—we talk about why. Survival begins with mindset.”',
+            p1: 'Pragmatic urban and extreme-environment preparedness: psychology, food storage, water safety, off-grid comms, and safe-house skills.',
+            p2: 'This site distills dense video guides into a searchable, printable, offline-capable digital field manual.',
+            subBtn: 'Subscribe @生存狂-Rock', printBtn: 'Print Page',
+            i18nTitle: '4-Language Offline i18n', i18nDesc: 'Auto-detects browser language with curated static dictionaries:',
+            l1: 'TW / HK / MO readers', l2: 'CN / SG / MY Chinese readers', l3: 'International English', l4: 'Spanish-speaking readers',
+            i18nTip: 'Static JSON for core UI/manuals (accurate, offline, SEO-friendly) + on-demand cached translation for viewer comments.'
+          },
+          agent: {
+            title: 'Gemini Agent Semi-Automated Workflow (Zero Server)',
+            desc: 'Decouple content into data/videos.json, data/gear.json, and data/i18n/ so publishing new videos takes one minute.',
+            s1t: 'Detect New Video', s1d: 'Drop a link/transcript to the Agent, or scan YouTube’s free RSS feed daily via GitHub Actions.',
+            s2t: 'Draft 4-Lang JSON PR', s2d: 'Extracts takeaways, pitfalls, steps, and 4-language copy in a PR—never touching layout code.',
+            s3t: '1-Min Review & Deploy', s3d: 'Sanity-check safety numbers, click Merge, and Cloudflare Pages / Vercel auto-deploys.',
+            safety: '⚠️ Why keep a 1-minute human review? Canning safety, disinfection ratios, radio laws, and gear verdicts carry real-world stakes.'
+          },
+          modal: { takeaways: 'Key Takeaways & Pitfalls', actions: 'Action Steps', watchBtn: 'Watch on YouTube', feedbackBtn: 'Discuss on Board', printBtn: 'Print Brief' },
+          footer: { copy: '© 2026 Survivalist Rock | Urban Safe-House Archive (Full Interactive Preview)', note: 'PURE HTML · 7 TOOLS · 4-LANG I18N · ZERO TRACKING' },
+          cats: { comms: 'Comms & Intel', water: 'Water & Medical', food: 'Food Storage', gear: 'Gear & Skills' }
+        },
+
+        es: {
+          docTitle: 'Survivalist Rock | Manual Urbano de Refugio',
+          brand: 'Survivalist Rock',
+          nav: { home: 'Inicio', archive: 'Archivo', tools: 'Herramientas', gear: 'Equipo', community: 'Comunidad', about: 'Acerca / Arq' },
+          status: { auto: 'Español detectado automáticamente (diccionario offline)', manual: 'Idioma: Español (guardado localmente)', resetAuto: 'Detección automática' },
+          hero: {
+            eyebrow: 'MANUAL DE CAMPO // ARCHIVO URBANO',
+            title: 'Sin humo ni sensacionalismo.\nSobrevivir empieza en la mente.',
+            desc: 'Los pilares de Rock en un manual listo offline: 7 herramientas prácticas, matriz de equipo, archivo de guías y tablero comunitario con traducción en un clic.',
+            ctaPrimary: 'Abrir 7 herramientas', ctaCommunity: 'Ver comunidad', ctaSecondary: 'Canal YouTube',
+            m1: 'Suscriptores YT', m2: 'Video más visto', m3: 'Herramientas', m4: 'Idiomas offline'
+          },
+          featured: {
+            badge: 'GUÍA DESTACADA',
+            title: 'Evita trampas de equipo urbano: ¿valen la pena las estaciones de energía caras?',
+            desc: 'Calcula vatios reales, pérdidas del inversor y carga solar antes de gastar de más.',
+            cat: 'Equipo y Energía', btnCalc: 'Energía + Solar', btnBrief: 'Ver resumen'
+          },
+          pillars: {
+            title: 'Cuatro pilares de supervivencia', desc: 'Basados en las listas reales del canal. Haz clic para filtrar el archivo.', viewAll: 'Ver todo',
+            items: [
+              { id: 'comms', code: '01', name: 'Comunicaciones e Intel', desc: 'Silencio radial y redes cifradas LoRa / Meshtastic de bajo costo sin celular.' },
+              { id: 'water', code: '02', name: 'Agua y Salud', desc: 'Reserva, captación, filtrado, desinfección e higiene sin suministro urbano.' },
+              { id: 'food', code: '03', name: 'Conservación', desc: 'Despensa seca, deshidratador y conserva de salsa de carne 2 años sin luz.' },
+              { id: 'gear', code: '04', name: 'Equipo y Oficios', desc: 'Evita sobrecostos en energía portátil y aprende trabajos en interiores.' }
+            ]
+          },
+          quickTools: {
+            title: '7 herramientas offline', desc: 'Energía solar, agua/víveres, desinfección, conservas, ficha LoRa, rotación FIFO y checklist.', viewAll: 'Ver todas', open: 'Abrir →',
+            items: [
+              { tool: 'power', tag: 'PWR', title: 'Energía + Solar', desc: 'Wh reales, días de recarga solar y alertas de equipos térmicos.' },
+              { tool: 'disinfect', tag: 'H2O', title: 'Desinfección de agua', desc: 'Hervido por altitud o dosis de lejía sin aroma en gotas / mL.' },
+              { tool: 'food', tag: 'CAN', title: 'Conservas y alertas', desc: 'Tabla de almacenamiento y verificación de riesgo antes de abrir.' },
+              { tool: 'comms', tag: 'RF', title: 'Bandas y ficha radial', desc: 'Bandas LoRa por región + tarjeta imprimible de contacto.' },
+              { tool: 'fifo', tag: 'FIFO', title: 'Control FIFO de caducidad', desc: 'Registro local con avisos de vencidos y <90 días.' },
+              { tool: 'checklist', tag: 'CHK', title: 'Lista de refugio', desc: 'Guardado local, artículos propios e impresión limpia.' }
+            ]
+          },
+          archive: {
+            eyebrow: 'DOSSIER // BASE DE CONOCIMIENTO', title: 'Archivo de Guías',
+            desc: 'Un video = una ficha buscable e imprimible. Preparado para borradores semiautomáticos con Gemini Agent.',
+            searchPlaceholder: 'Buscar Meshtastic, conservas, energía…', all: 'Todo', empty: 'Sin coincidencias.', readMore: 'Abrir ficha →'
+          },
+          tools: {
+            eyebrow: 'UTILIDAD // CÁLCULO LOCAL OFFLINE', title: 'Caja de Herramientas',
+            desc: 'Todos los cálculos, fichas, FIFO y listas quedan únicamente en tu navegador.',
+            tabPower: 'Energía + Solar', tabWater: 'Agua y víveres', tabDisinfect: 'Desinfección',
+            tabFood: 'Conservas', tabComms: 'Ficha radial', tabFifo: 'FIFO', tabChecklist: 'Checklist'
+          },
+          power: {
+            daysLabel: 'Días sin luz', effLabel: 'Eficiencia neta batería + inversor', devicesLabel: 'Selecciona cargas clave y horas diarias', hrsUnit: 'h/día',
+            solarTitle: 'Estimación de recarga solar (opcional)', solarWatts: 'Potencia panel solar (W)', solarHours: 'Horas pico sol (h/día)',
+            resCapacity: 'Capacidad mínima', resDaily: 'Consumo neto diario', resPeak: 'Carga pico', resSolar: 'Cosecha solar diaria (72%)',
+            resRecharge: 'Días de 0% a 100%', resBudget: 'Presupuesto justo ref. (USD)', daysSuffix: 'días',
+            advOk: 'Perfil equilibrado. Priorizar radio, luz y baja potencia maximiza la resiliencia urbana.',
+            advWarn: 'Atención: superas 2.000Wh. Evalúa LiFePO4 modular + panel solar plegable o gas.',
+            advHeat: '⚠️ Alerta de trampa: equipo térmico de alto consumo detectado. Usa hornillo de gas.',
+            advSelf: ' ✅ La carga solar supera el consumo diario en días despejados.'
+          },
+          wf: {
+            adults: 'Adultos', kids: 'Niños', days: 'Días de reserva', climate: 'Clima / actividad',
+            climateNormal: 'Templado / Interior', climateHot: 'Calor / Alta actividad',
+            resWaterTotal: 'Agua total recomendada', drinkPrefix: 'Beber', utilPrefix: 'Cocina / higiene',
+            resJugs: 'Bidones de 5L', resKcal: 'Energía total (kcal)', resGrain: 'Base granos secos', resCans: 'Frascos proteína',
+            tipShort: 'Las primeras 72 horas son críticas: asegura agua potable, calorías listas y filtrado.',
+            tipLong: 'Más de 14 días exige rotación FIFO y conservación sin electricidad.'
+          },
+          dis: {
+            litersLabel: 'Volumen de agua (L)', clarityLabel: 'Claridad', clear: 'Clara', cloudy: 'Turbia / sedimentos',
+            methodLabel: 'Método', mBoil: 'Hervido (preferido)', mBleach6: 'Lejía sin aroma 5,25%–6%', mBleach8: 'Lejía sin aroma 8,25%',
+            altLabel: 'Altitud', altLow: '< 2.000 m', altHigh: '≥ 2.000 m (altura)',
+            safetyWarn: '⚠️ Solo referencia de emergencia: usar únicamente lejía/cloro doméstico sin aroma ni aditivos. No elimina metales pesados ni químicos.',
+            boilLbl: 'Tiempo de hervor activo', bleachLbl: 'Gotas ref. (gotero)', resWait: 'Espera / enfriado', resMeasure: 'Medida en mL',
+            minUnit: 'min', dropsUnit: 'gotas', waitCool: 'Enfriar tapado antes de beber', waitChem: '30 min (sin olor leve repetir 1 vez)',
+            stepFilter: 'Prefiltrar agua turbia con tela limpia o filtro de café.',
+            stepBoil1: 'Contar el tiempo solo tras ebullición vigorosa.',
+            stepBoil2: 'Mantener tapado al enfriar para evitar contaminación.',
+            stepChem1: 'Mezclar bien y esperar mínimo 30 minutos.',
+            stepChem2: 'Debe oler ligeramente a cloro; si no, repetir dosis y esperar 15 min.',
+            stepChem3: 'No depender solo de esto si sospechas contaminación química.'
+          },
+          foodRef: {
+            title: 'Guía rápida de conservación', desc: 'Referencias para lugar fresco, seco y oscuro. Comprobar siempre el sellado.',
+            thType: 'Categoría', thMethod: 'Método', thShelf: 'Duración ref.', thRisk: 'Clave de seguridad', all: 'Todo'
+          },
+          canCheck: {
+            title: 'Control de líneas rojas antes de abrir', desc: 'Verifica conservas de baja acidez (carne). CUALQUIER señal obliga a desechar:',
+            safeMsg: 'Sin señales visuales de riesgo. Verifica olor; ante la duda, descarta.',
+            dangerMsg: '⛔ RIESGO ALTO: {n} alerta(s). Sella y desecha sin probar; la toxina botulínica no tiene olor.'
+          },
+          comms: {
+            bandTitle: 'Bandas LoRa / Meshtastic por región', regionBandLbl: 'Banda ISM libre de referencia',
+            lawNote: '※ Solo referencia: confirma la normativa local antes de transmitir y conecta la antena antes de encender.',
+            formTitle: 'Tarjeta familiar imprimible (local)', fPrimary: 'Canal / frec. principal', fBackup: 'Frec. / respaldo',
+            fWindow: 'Horario diario', fCallsign: 'Indicativo / clave', fRally: 'Puntos de encuentro (A / B)',
+            cardTitle: 'Tarjeta de comunicaciones', printBtn: 'Imprimir tarjeta',
+            opsecTip: 'OPSEC: escucha primero, transmisiones breves y programadas. El papel es indispensable.'
+          },
+          fifo: {
+            title: 'Control FIFO de caducidad', desc: 'Registra fechas para consumir primero lo más antiguo. Ordenado por urgencia.',
+            thItem: 'Artículo', thCat: 'Área', thQty: 'Cant.', thExpiry: 'Caducidad', thStatus: 'Estado',
+            addBtn: 'Añadir', phName: 'Ej: Agua 5L, salsa carne…', phQty: 'Ej: 6 frascos',
+            expired: 'Vencido {d}d', soon: 'Quedan {d}d', safe: 'Quedan {d}d', del: 'Borrar',
+            bExpired: 'Vencidos: {n}', bSoon: '<90d: {n}', bTotal: 'Total: {n}'
+          },
+          check: {
+            title: 'Lista de refugio / mochila 72H', reset: 'Reiniciar', print: 'Imprimir',
+            addPlaceholder: 'Añadir artículo (ej: gafas, efectivo)…', addBtn: 'Añadir',
+            progress: '{done} / {total} completados ({pct}%)', all: 'Todo'
+          },
+          gear: {
+            eyebrow: 'MATRIZ // PRUEBA PRÁCTICA', title: 'Matriz de Equipo',
+            desc: 'Evaluación por utilidad real frente al costo, sin marketing del miedo.',
+            thItem: 'Equipo', thCat: 'Área', thVerdict: 'Veredicto', thReason: 'Criterio y errores', thAlt: 'Alternativa práctica',
+            allCat: 'Todas', allVerdict: 'Todos', vOk: 'Recomendado', vWarn: 'Precaución', vBad: 'Sobreprecio',
+            disclaimer: 'Nota: matriz de ejemplo. En producción se alimenta desde gear.json.'
+          },
+          comm: {
+            eyebrow: 'COMUNIDAD // PRUEBAS Y TEMAS', title: 'Tablero de Pruebas',
+            desc: 'Enfocado en mediciones reales, correcciones y propuestas. Los mensajes en otros idiomas incluyen traducción en un clic.',
+            ytBtn: 'Comentarios YouTube', all: 'Todo',
+            tags: { test: 'Prueba real', topic: 'Tema sugerido', errata: 'Corrección' },
+            translateBtn: 'Traducir al español', showOrigBtn: 'Ver original', translatedTag: 'Traducido de',
+            demoNewNote: '(Vista previa: al conectar Cloudflare Workers en producción, los nuevos envíos se traducen en vivo.)',
+            formTitle: 'Enviar prueba / sugerencia', formDesc: 'En vista previa se guarda solo en tu navegador. En producción incluye Turnstile y moderación.',
+            fName: 'Alias / indicativo', fTag: 'Tipo', fLang: 'Idioma', fText: 'Detalles (Wh medidos, banda local, equipo)',
+            phName: 'Ej: MadridPrep', phText: 'Comparte tus datos reales o dudas…', submitBtn: 'Publicar en vista previa',
+            archNote: 'Diseño económico: traducción bajo demanda + caché KV detrás de Cloudflare Worker mantiene costos cerca de $0.'
+          },
+          about: {
+            eyebrow: 'PERFIL // FILOSOFÍA', title: 'Sobre Survivalist Rock',
+            quote: '“No solo hablamos de cómo sobrevivir, sino de por qué vivir. ¡Todo empieza en la mente!”',
+            p1: 'Preparación urbana práctica: psicología, alimentos, agua, radio sin red y habilidades de refugio.',
+            p2: 'Convierte videos densos en un manual digital rápido, buscable, imprimible y offline.',
+            subBtn: 'Suscribirse @生存狂-Rock', printBtn: 'Imprimir página',
+            i18nTitle: 'Diccionario offline en 4 idiomas', i18nDesc: 'Detección automática del navegador con términos precisos:',
+            l1: 'TW / HK / MO', l2: 'Chino simplificado', l3: 'Inglés internacional', l4: 'Audiencia hispanohablante',
+            i18nTip: 'JSON estático para UI/manuales + traducción bajo demanda con caché para comentarios.'
+          },
+          agent: {
+            title: 'Flujo semiautomático con Gemini Agent (Sin servidor)',
+            desc: 'Datos separados en data/videos.json, data/gear.json y data/i18n/ para actualizar en 1 minuto.',
+            s1t: 'Detectar video', s1d: 'Pasa el enlace/subtítulos al Agent o escanea el RSS gratuito de YouTube con GitHub Actions.',
+            s2t: 'Borrador PR en 4 idiomas', s2d: 'Extrae puntos clave y traducciones en un PR sin tocar código de diseño.',
+            s3t: 'Revisión de 1 min', s3d: 'Confirmas cifras de seguridad, haces Merge y se despliega automáticamente.',
+            safety: '⚠️ Mantén revisión humana de 1 minuto: esterilización, dosis de cloro y frecuencias implican seguridad real.'
+          },
+          modal: { takeaways: 'Conclusiones y errores', actions: 'Pasos recomendados', watchBtn: 'Ver en YouTube', feedbackBtn: 'Ir al tablero', printBtn: 'Imprimir ficha' },
+          footer: { copy: '© 2026 Survivalist Rock | Manual Urbano (Vista previa completa)', note: 'PURE HTML · 7 TOOLS · 4-LANG I18N · ZERO TRACKING' },
+          cats: { comms: 'Comms e Intel', water: 'Agua y Salud', food: 'Alimentos', gear: 'Equipo y Oficios' }
+        }
+      };
+
+      /* ========= DATA SETS ========= */
+      const ARCHIVE_ITEMS = [
+        {
+          id: 'pwr-01', code: 'PWR-01', cat: 'gear', duration: '20:01', views: '161K', url: CHANNEL_URL, tool: 'power',
+          title: { 'zh-Hant': '避開城市末日裝備陷阱！高價戶外電源是救命還是智商稅？', 'zh-Hans': '避开城市末日装备陷阱！高价户外电源是救命还是智商税？', en: 'Avoid Urban Gear Traps: Are Expensive Portable Power Stations Worth It?', es: 'Evita trampas urbanas: ¿valen la pena las estaciones portátiles caras?' },
+          summary: { 'zh-Hant': '拆解停電焦慮背後的裝備行銷，教你計算真實電量損耗與高功率電器誤區。', 'zh-Hans': '拆解停电焦虑背后的装备营销，教你计算真实电量损耗与高功率电器误区。', en: 'Breaks down blackout marketing hype, true inverter losses, and heating-load traps.', es: 'Desmonta el marketing de apagones, pérdidas reales y errores de carga.' },
+          bullets: { 'zh-Hant': ['先列「必須通電」的設備，而不是把平時家電全搬上電池', '標稱 1,000Wh 實際可用電量約 700–780Wh', '煮水交給卡式爐，電池留給通訊與照明'], 'zh-Hans': ['先列“必须通电”的设备，而不是把平时家电全搬上电池', '标称 1,000Wh 实际可用电量约 700–780Wh', '烧水交给卡式炉，电池留给通讯与照明'], en: ['List critical loads only—not your whole kitchen', '1,000Wh rated yields roughly 700–780Wh usable', 'Use gas for heat; save batteries for comms & light'], es: ['Prioriza solo cargas críticas', '1.000Wh nominal rinde unos 700–780Wh útiles', 'Gas para calor; batería para luz y radio'] },
+          steps: { 'zh-Hant': ['用「用電＋太陽能計算」確認 3 天停電需求', '確認磷酸鐵鋰（LiFePO4）電芯', '保留預算配置折疊太陽能板'], 'zh-Hans': ['用“用电＋太阳能计算”确认 3 天停电需求', '确认磷酸铁锂（LiFePO4）电芯', '保留预算配置折叠太阳能板'], en: ['Run the Power + Solar calculator for 3 days', 'Verify LiFePO4 chemistry', 'Budget for folding solar panels'], es: ['Calcula 3 días con Energía + Solar', 'Verifica celdas LiFePO4', 'Reserva presupuesto para panel plegable'] }
+        },
+        {
+          id: 'com-02', code: 'COM-02', cat: 'comms', duration: 'NEW', views: 'NEW', url: CHANNEL_URL, tool: 'comms',
+          title: { 'zh-Hant': '無線電通訊進階：LoRa 技術，百元自建離線加密通訊網路（Meshtastic）', 'zh-Hans': '无线电通讯进阶：LoRa 技术，百元自建离线加密通讯网络（Meshtastic）', en: 'Off-Grid Encrypted Mesh: Low-Cost DIY LoRa & Meshtastic Setup Guide', es: 'Red cifrada sin internet: guía DIY de LoRa y Meshtastic' },
+          summary: { 'zh-Hant': '基站癱瘓時，用低功耗節點實現群組加密文字訊息與定位中繼。', 'zh-Hans': '基站瘫痪时，用低功耗节点实现群组加密文字消息与定位中继。', en: 'Build a low-power encrypted text & relay network with zero cell towers.', es: 'Red de mensajes cifrados de bajo consumo sin torres celulares.' },
+          bullets: { 'zh-Hant': ['刷寫前務必確認所在地區合法頻段', '未裝天線切勿通電發射', '天線高度決定城市傳輸距離'], 'zh-Hans': ['刷写前务必确认所在地区合法频段', '未装天线切勿通电发射', '天线高度决定城市传输距离'], en: ['Confirm legal regional frequency first', 'Never transmit without antenna attached', 'Line-of-sight height dominates urban range'], es: ['Verifica la banda legal local', 'Nunca transmitas sin antena', 'La altura define el alcance urbano'] },
+          steps: { 'zh-Hant': ['準備 2 個節點做一對一實測', '填寫並列印「家庭紙本通聯卡」'], 'zh-Hans': ['准备 2 个节点做一对一实测', '填写并打印“家庭纸质通联卡”'], en: ['Test two nodes in your neighborhood', 'Print a backup family comms card'], es: ['Prueba dos nodos en tu zona', 'Imprime tu tarjeta familiar'] }
+        },
+        {
+          id: 'com-01', code: 'COM-01', cat: 'comms', duration: '15:29', views: '6.1K', url: CHANNEL_URL, tool: 'comms',
+          title: { 'zh-Hant': '無線電的使用邏輯與安全！生存狂眼中的信號偽裝與靜默', 'zh-Hans': '无线电的使用逻辑與安全！生存狂眼中的信号伪装与静默', en: 'Radio Logic & OPSEC: Signal Silence and Camouflage', es: 'Lógica y seguridad en radio: silencio de señal' },
+          summary: { 'zh-Hant': '發射即暴露；重點是接收優先、簡短通聯與靜默紀律。', 'zh-Hans': '发射即暴露；重点是接收优先、简短通联与静默纪律。', en: 'Transmitting exposes location—prioritize passive listening.', es: 'Transmitir expone tu posición; prioriza escuchar.' },
+          bullets: { 'zh-Hant': ['接收（RX）幾乎零風險，發射（TX）要短', '約定通聯時窗與備用頻率', '耳機防止聲音洩漏'], 'zh-Hans': ['接收（RX）几乎零风险，发射（TX）要短', '约定通联时窗与备用频率', '耳机防止声音泄露'], en: ['Keep transmissions brief and scheduled', 'Pre-arrange windows and backup channels', 'Use an earpiece'], es: ['Transmisiones breves y con horario', 'Canales alternativos pactados', 'Usa auriculares'] },
+          steps: { 'zh-Hant': ['寫下紙本通聯卡並與家人核對'], 'zh-Hans': ['写下纸质通联卡并与家人核对'], en: ['Fill out the printable comms card'], es: ['Completa la tarjeta impresa'] }
+        },
+        {
+          id: 'fod-02', code: 'FOD-02', cat: 'food', duration: '18:11', views: '2.7K', url: CHANNEL_URL, tool: 'food',
+          title: { 'zh-Hant': '無電保存 2 年的肉醬罐頭教學 | 末日食物儲存', 'zh-Hans': '无电保存 2 年的肉酱罐头教学 | 末日食物储存', en: 'Canning Meat Sauce for 2-Year Power-Free Storage', es: 'Conserva de salsa de carne para 2 años sin luz' },
+          summary: { 'zh-Hant': '把易腐肉類轉化為常溫高熱量儲備，嚴守低酸高壓滅菌與開罐紅線。', 'zh-Hans': '把易腐肉类转化为常温高热量储备，严守低酸高压灭菌与开罐红线。', en: 'Turn freezer meat into shelf-stable protein safely.', es: 'Convierte carne perecedera en reserva sin congelador.' },
+          bullets: { 'zh-Hant': ['肉類屬低酸食物，必須嚴格高壓滅菌', '確認真空凹陷並標註日期輪換'], 'zh-Hans': ['肉类属低酸食物，必须严格高压灭菌', '确认真空凹陷并标注日期轮换'], en: ['Low-acid meat requires proper pressure canning', 'Verify lid seal and label dates for FIFO'], es: ['Carne requiere olla a presión adecuada', 'Verifica sellado y fecha FIFO'] },
+          steps: { 'zh-Hant': ['開罐前務必走一次「紅線自檢」'], 'zh-Hans': ['开罐前务必走一次“红线自检”'], en: ['Run the before-opening red-flag check'], es: ['Usa el control de líneas rojas'] }
+        },
+        {
+          id: 'fod-01', code: 'FOD-01', cat: 'food', duration: '35:34', views: '6.0K', url: CHANNEL_URL, tool: 'fifo',
+          title: { 'zh-Hant': '城市生存的心理準備與基本法則 | 屯糧與食品烘乾機', 'zh-Hans': '城市生存的心理准备与基本法则 | 囤粮与食品烘干机', en: 'Urban Survival Mindset: Dry Pantry & Dehydrating', es: 'Mentalidad urbana: despensa seca y deshidratador' },
+          summary: { 'zh-Hant': '建立低調、可輪換的長期糧倉，不盲目囤積不吃的物資。', 'zh-Hans': '建立低调、可轮换的长期粮仓，不盲目囤积不吃的物资。', en: 'Build a quiet, rotatable pantry around foods you actually eat.', es: 'Despensa discreta y rotable con lo que consumes.' },
+          bullets: { 'zh-Hant': ['存你平時吃的，吃你平時存的', '善用脫氧劑與烘乾機縮小體積'], 'zh-Hans': ['存你平时吃的，吃你平时存的', '善用脱氧剂与烘干机缩小体积'], en: ['Store what you eat, eat what you store', 'Use oxygen absorbers and dehydrating'], es: ['Almacena lo que comes', 'Usa absorbedores y deshidratador'] },
+          steps: { 'zh-Hant': ['把現有糧倉登記進 FIFO 追蹤器'], 'zh-Hans': ['把现有粮仓登记进 FIFO 追踪器'], en: ['Log pantry stock in the FIFO tracker'], es: ['Registra tu despensa en FIFO'] }
+        },
+        {
+          id: 'wat-01', code: 'WAT-01', cat: 'water', duration: '21:44', views: '1.3K', url: CHANNEL_URL, tool: 'disinfect',
+          title: { 'zh-Hant': '當水源斷絕，你該如何生存？儲水、取水、安全與淨化', 'zh-Hans': '当水源断绝，你该如何生存？储水、取水、安全与净化', en: 'When Water Runs Dry: Storage, Sourcing & Purification', es: 'Cuando se corta el agua: reserva y potabilización' },
+          summary: { 'zh-Hant': '建立三層飲水防線：分散儲水、預過濾、煮沸或合規應急消毒。', 'zh-Hans': '建立三层饮水防线：分散储水、预过滤、煮沸或合规应急消毒。', en: 'Build layered water storage, pre-filtration, and safe disinfection.', es: 'Capas de reserva, prefiltrado y desinfección segura.' },
+          bullets: { 'zh-Hant': ['濾水器無法取代煮沸／消毒對病毒的處理', '分散容器存放避免單點失效'], 'zh-Hans': ['滤水器无法取代煮沸／消毒对病毒的处理', '分散容器存放避免单点失效'], en: ['Combine filtration with boiling or approved disinfectants', 'Split containers to avoid single-point loss'], es: ['Combina filtrado con hervido o desinfección', 'Divide los recipientes'] },
+          steps: { 'zh-Hant': ['用「飲水消毒換算器」熟悉比例與時間'], 'zh-Hans': ['用“饮水消毒换算器”熟悉比例与时间'], en: ['Check exact ratios in the Disinfection Calc'], es: ['Revisa dosis en la calculadora'] }
+        },
+        {
+          id: 'skl-01', code: 'SKL-01', cat: 'gear', duration: '20:57', views: '2K+', url: 'https://www.youtube.com/watch?v=yhCgqwWm6gU',
+          title: { 'zh-Hant': '末日硬核技能：城市狹小空間安全屋室內製皮全流程', 'zh-Hans': '末日硬核技能：城市狭小空间安全屋室内制皮全流程', en: 'Hardcore Urban Skill: Indoor Leatherworking in Tight Spaces', es: 'Habilidad urbana: cuero en espacios interiores reducidos' },
+          summary: { 'zh-Hant': '沒有工坊也能掌握基礎裝備修復與手工自給。', 'zh-Hans': '没有工坊也能掌握基础装备修复与手工自给。', en: 'Compact craft techniques for durable gear repair.', es: 'Reparación duradera de equipo en espacio pequeño.' },
+          bullets: { 'zh-Hant': ['重視通風、氣味控制與工具精簡', '從刀鞘、背帶、工具套開始練習'], 'zh-Hans': ['重视通风、气味控制与工具精简', '从刀鞘、背带、工具套开始练习'], en: ['Ventilation and compact tools matter most', 'Start with functional straps and sheaths'], es: ['Ventilación y herramientas mínimas', 'Empieza con correas y fundas'] },
+          steps: { 'zh-Hant': ['整理安全屋基礎縫補工具盒'], 'zh-Hans': ['整理安全屋基础缝补工具盒'], en: ['Assemble a compact repair kit'], es: ['Arma un kit básico de reparación'] }
+        }
+      ];
+
+      const APPLIANCES = [
+        { id: 'phone', watts: 12, hours: 3, checked: true, heat: false, label: { 'zh-Hant': '手機／充電寶補電', 'zh-Hans': '手机／充电宝补电', en: 'Phone & Power Bank', es: 'Móvil y batería' } },
+        { id: 'radio', watts: 5, hours: 10, checked: true, heat: false, label: { 'zh-Hant': 'LoRa / 對講機充電', 'zh-Hans': 'LoRa / 对讲机充电', en: 'LoRa / Radio Node', es: 'Nodo LoRa / Radio' } },
+        { id: 'light', watts: 10, hours: 6, checked: true, heat: false, label: { 'zh-Hant': 'LED 安全屋照明', 'zh-Hans': 'LED 安全屋照明', en: 'LED Lighting', es: 'Luz LED' } },
+        { id: 'fan', watts: 30, hours: 6, checked: true, heat: false, label: { 'zh-Hant': 'USB / 低功耗風扇', 'zh-Hans': 'USB / 低功耗风扇', en: 'Low-Draw Fan', es: 'Ventilador' } },
+        { id: 'laptop', watts: 45, hours: 2, checked: false, heat: false, label: { 'zh-Hant': '筆電／離線終端', 'zh-Hans': '笔记本／离线终端', en: 'Laptop / Terminal', es: 'Portátil' } },
+        { id: 'fridge', watts: 60, hours: 8, checked: false, heat: false, label: { 'zh-Hant': '車載 12V 小冰箱', 'zh-Hans': '车载 12V 小冰箱', en: '12V Fridge', es: 'Nevera 12V' } },
+        { id: 'kettle', watts: 1200, hours: 0.4, checked: false, heat: true, label: { 'zh-Hant': '快煮壺／加熱電器', 'zh-Hans': '电热水壶／加热电器', en: 'Electric Kettle', es: 'Hervidor' } },
+        { id: 'rice', watts: 650, hours: 0.8, checked: false, heat: true, label: { 'zh-Hant': '電飯鍋煮飯', 'zh-Hans': '电饭煲煮饭', en: 'Rice Cooker', es: 'Olla arrocera' } }
+      ];
+
+      const FOOD_REF = [
+        { cat: 'lowacid', type: { 'zh-Hant': '肉醬、肉類、豆類（低酸）', 'zh-Hans': '肉酱、肉类、豆类（低酸）', en: 'Meat Sauce, Meat, Beans (Low-Acid)', es: 'Carne y legumbres (baja acidez)' },
+          method: { 'zh-Hant': '高壓滅菌罐頭 (Pressure Canning)', 'zh-Hans': '高压灭菌罐头 (Pressure Canning)', en: 'Pressure Canning (116–121°C)', es: 'Olla a presión / autoclave' },
+          shelf: { 'zh-Hant': '1–2 年（陰涼避光）', 'zh-Hans': '1–2 年（阴凉避光）', en: '1–2 years (cool & dark)', es: '1–2 años (fresco y oscuro)' },
+          risk: { 'zh-Hant': '嚴防肉毒桿菌，不可僅用普通水浴替代', 'zh-Hans': '严防肉毒杆菌，不可仅用普通水浴替代', en: 'Botulism risk—never substitute water-bath', es: 'Riesgo botulínico; no usar baño maría' } },
+        { cat: 'highacid', type: { 'zh-Hant': '純果醬、醃黃瓜、高酸水果', 'zh-Hans': '纯果酱、腌黄瓜、高酸水果', en: 'Jams, Pickles, High-Acid Fruit', es: 'Mermeladas y encurtidos ácidos' },
+          method: { 'zh-Hant': '沸水浴密封裝罐', 'zh-Hans': '沸水浴密封装罐', en: 'Water-Bath Canning (pH ≤ 4.6)', es: 'Baño maría (pH ≤ 4,6)' },
+          shelf: { 'zh-Hant': '12–18 個月', 'zh-Hans': '12–18 个月', en: '12–18 months', es: '12–18 meses' },
+          risk: { 'zh-Hant': '若混入肉類或低酸蔬菜須升級高壓滅菌', 'zh-Hans': '若混入肉类或低酸蔬菜须升级高压灭菌', en: 'Adding meat/low-acid veg requires pressure canning', es: 'Si añades carne requiere autoclave' } },
+        { cat: 'dry', type: { 'zh-Hant': '白米、意麵、乾燥黃豆', 'zh-Hans': '白米、意面、干燥黄豆', en: 'White Rice, Pasta, Dry Beans', es: 'Arroz blanco, pasta, frijoles' },
+          method: { 'zh-Hant': '密封袋/食品桶＋脫氧劑', 'zh-Hans': '密封袋/食品桶＋脱氧剂', en: 'Mylar / Sealed Bucket + O2 Absorber', es: 'Sellado + absorbedor O2' },
+          shelf: { 'zh-Hant': '3–10 年以上', 'zh-Hans': '3–10 年以上', en: '3–10+ years', es: '3–10+ años' },
+          risk: { 'zh-Hant': '控濕防蟲；糙米含油易哈敗宜短期輪換', 'zh-Hans': '控湿防虫；糙米含油易哈败宜短期轮换', en: 'Control humidity; brown rice spoils faster', es: 'Evitar humedad; integral dura menos' } },
+        { cat: 'dehy', type: { 'zh-Hant': '脫水蔬菜、水果乾、牛肉乾', 'zh-Hans': '脱水蔬菜、水果干、牛肉干', en: 'Dehydrated Veg, Fruit & Jerky', es: 'Vegetales deshidratados y jerky' },
+          method: { 'zh-Hant': '食品烘乾機＋真空密封', 'zh-Hans': '食品烘干机＋真空密封', en: 'Dehydrator + Vacuum Seal', es: 'Deshidratador + vacío' },
+          shelf: { 'zh-Hant': '6–18 個月（肉乾宜較短）', 'zh-Hans': '6–18 个月（肉干宜较短）', en: '6–18 mo (jerky shorter)', es: '6–18 meses (jerky menor)' },
+          risk: { 'zh-Hant': '殘留水分與油脂氧化是變質主因', 'zh-Hans': '残留水分与油脂氧化是变质主因', en: 'Residual moisture and fat oxidation', es: 'Humedad residual y oxidación' } }
+      ];
+
+      const CAN_FLAGS = [
+        { id: 'f1', label: { 'zh-Hant': '瓶蓋膨脹、按壓會彈動', 'zh-Hans': '瓶盖膨胀、按压会弹动', en: 'Bulging or clicking/springy lid', es: 'Tapa abombada o que cede al presionar' } },
+        { id: 'f2', label: { 'zh-Hant': '邊緣滲液、鏽蝕或明顯失真空', 'zh-Hans': '边缘渗液、锈蚀或明显失真空', en: 'Leaking rim, rust, or broken seal', es: 'Fugas en borde, óxido o sello roto' } },
+        { id: 'f3', label: { 'zh-Hant': '開罐時噴湧氣體或異常泡沫', 'zh-Hans': '开罐时喷涌气体或异常泡沫', en: 'Spurting liquid, fizz, or foam', es: 'Líquido que salta, gas o espuma' } },
+        { id: 'f4', label: { 'zh-Hant': '異味、酸臭或湯汁異常渾濁變色', 'zh-Hans': '异味、酸臭或汤汁异常浑浊变色', en: 'Off-odor, sour smell, or cloudy color', es: 'Mal olor, acidez o turbidez anormal' } }
+      ];
+
+      const COMMS_REGIONS = [
+        { id: 'CN', label: 'CN', name: { 'zh-Hant': '中國大陸', 'zh-Hans': '中国大陆', en: 'Mainland China', es: 'China continental' }, band: 'CN470 (470–510 MHz)', note: { 'zh-Hant': '常見 LoRa/Meshtastic 刷寫區域為 CN；留意 SRRC 功率與場地規範。', 'zh-Hans': '常见 LoRa/Meshtastic 刷写区域为 CN；留意 SRRC 功率与场地规范。', en: 'Common Meshtastic preset: CN. Follow local SRRC rules.', es: 'Preset común: CN. Respetar normas SRRC.' } },
+        { id: 'TW', label: 'TW', name: { 'zh-Hant': '台灣', 'zh-Hans': '台湾', en: 'Taiwan', es: 'Taiwán' }, band: 'TW (920–925 MHz)', note: { 'zh-Hant': '對應 NCC 低功率免執照射頻器材規範。', 'zh-Hans': '对应 NCC 低功率免执照射频器材规范。', en: 'Aligned with NCC low-power ISM band.', es: 'Banda ISM de baja potencia NCC.' } },
+        { id: 'SG', label: 'SG/MY', name: { 'zh-Hant': '星馬 / AS923', 'zh-Hans': '新马 / AS923', en: 'SG / MY (AS923)', es: 'SG / MY (AS923)' }, band: 'SG_923 / AS923 (920–925 MHz)', note: { 'zh-Hant': '留意新加坡 IMDA 允許功率上限與頻段子帶。', 'zh-Hans': '留意新加坡 IMDA 允许功率上限与频段子带。', en: 'Check IMDA power limits and sub-band rules.', es: 'Revisar límites IMDA y subbandas.' } },
+        { id: 'US', label: 'US', name: { 'zh-Hant': '美國 / 北美', 'zh-Hans': '美国 / 北美', en: 'US / Americas', es: 'EE. UU. / América' }, band: 'US (902–928 MHz)', note: { 'zh-Hant': '對應 FCC Part 15 ISM 頻段，節點相容性最高。', 'zh-Hans': '对应 FCC Part 15 ISM 频段，节点兼容性最高。', en: 'FCC Part 15 ISM band, widest off-the-shelf hardware.', es: 'Banda FCC Part 15 con amplia oferta de equipos.' } },
+        { id: 'EU', label: 'EU', name: { 'zh-Hant': '歐洲', 'zh-Hans': '欧洲', en: 'Europe', es: 'Europa' }, band: 'EU_868 (863–870 MHz)', note: { 'zh-Hant': '對應 ETSI 占空比限制（通常 1% Duty Cycle）。', 'zh-Hans': '对应 ETSI 占空比限制（通常 1% Duty Cycle）。', en: 'Subject to ETSI duty-cycle limits.', es: 'Sujeto a límites de ciclo de trabajo ETSI.' } }
+      ];
+
+      const DEFAULT_FIFO = (() => {
+        const d = (days) => { const x = new Date(); x.setDate(x.getDate() + days); return x.toISOString().slice(0, 10); };
+        return [
+          { id: 'f1', cat: 'water', name: '5L Drinking Water × 4', qty: '20 L', exp: d(45) },
+          { id: 'f2', cat: 'food', name: 'Meat Sauce Glass Jars', qty: '8 jars', exp: d(380) },
+          { id: 'f3', cat: 'gear', name: 'AA Alkaline Spare Pack', qty: '12 pcs', exp: d(-10) },
+          { id: 'f4', cat: 'food', name: 'Vacuum Sealed White Rice', qty: '10 kg', exp: d(720) }
+        ];
+      })();
+
+      const DEFAULT_CHECKLIST = [
+        { id: 'c1', cat: 'comms', done: false, text: { 'zh-Hant': '紙本聯絡人／頻率表與城市地圖', 'zh-Hans': '纸质联系人／频率表与城市地图', en: 'Paper contact list, frequency sheet & city map', es: 'Contactos, frecuencias y mapa en papel' }, note: { 'zh-Hant': '斷網斷電後手機無法查詢', 'zh-Hans': '断网断电后手机无法查询', en: 'Phones fail when networks drop', es: 'El móvil falla sin red' } },
+        { id: 'c2', cat: 'comms', done: false, text: { 'zh-Hant': '2 台已測試 LoRa/Meshtastic 節點＋耳機', 'zh-Hans': '2 台已测试 LoRa/Meshtastic 节点＋耳机', en: '2 tested LoRa/Meshtastic nodes + earpieces', es: '2 nodos LoRa/Meshtastic + auriculares' }, note: { 'zh-Hant': '確認合法頻段與私密加密頻道', 'zh-Hans': '确认合法频段与私密加密频道', en: 'Verify legal band & encrypted channel', es: 'Verificar banda legal y cifrado' } },
+        { id: 'c3', cat: 'water', done: false, text: { 'zh-Hant': '72 小時分散式飲用水（每人 9L+）', 'zh-Hans': '72 小时分散式饮用水（每人 9L+）', en: '72H distributed water (9L+ per person)', es: 'Agua 72H repartida (9L+ / persona)' }, note: { 'zh-Hant': '標註日期每 6–12 個月輪換', 'zh-Hans': '标注日期每 6–12 个月轮换', en: 'Rotate every 6–12 months', es: 'Rotar cada 6–12 meses' } },
+        { id: 'c4', cat: 'water', done: false, text: { 'zh-Hant': '便攜濾水器＋淨水錠＋基礎急救包', 'zh-Hans': '便携滤水器＋净水片＋基础急救包', en: 'Portable filter + tablets + first-aid kit', es: 'Filtro portátil + pastillas + botiquín' }, note: { 'zh-Hant': '雙重防護應對複雜水源', 'zh-Hans': '双重防护应对复杂水源', en: 'Dual barrier protection', es: 'Doble barrera de protección' } },
+        { id: 'c5', cat: 'food', done: false, text: { 'zh-Hant': '免開火即食熱量（3 天份）', 'zh-Hans': '免开火即食热量（3 天份）', en: 'No-cook calories (3-day buffer)', es: 'Calorías sin cocinar (3 días)' }, note: { 'zh-Hant': '能量棒、罐頭、堅果與電解質', 'zh-Hans': '能量棒、罐头、坚果与电解质', en: 'Bars, cans, nuts, electrolytes', es: 'Barritas, latas, frutos secos' } },
+        { id: 'c6', cat: 'gear', done: false, text: { 'zh-Hant': '卡式爐＋備用氣罐（加熱烹飪專用）', 'zh-Hans': '卡式炉＋备用气罐（加热烹饪专用）', en: 'Compact gas stove + spare canisters', es: 'Hornillo de gas + cartuchos' }, note: { 'zh-Hant': '避免用戶外電源硬燒熱水', 'zh-Hans': '避免用户外电源硬烧热水', en: 'Stop draining batteries for boiling', es: 'No agotes baterías hirviendo agua' } }
+      ];
+
+      const GEAR_ITEMS = [
+        { cat: 'gear', verdict: 'bad',
+          name: { 'zh-Hant': '溢價旗艦巨無霸戶外電源（用電池煮飯）', 'zh-Hans': '溢价旗舰巨无霸户外电源（用电池煮饭）', en: 'Oversized Flagship Power Station (for Cooking)', es: 'Estación gigante con sobreprecio (para cocinar)' },
+          reason: { 'zh-Hant': '行銷溢價極高，難搬運且用來燒水煮飯效率極差。', 'zh-Hans': '营销溢价极高，难搬运且用来烧水煮饭效率极差。', en: 'Huge markup, poor mobility, awful heating efficiency.', es: 'Sobreprecio alto, pesada e ineficiente para calor.' },
+          alt: { 'zh-Hant': '500–1,000Wh LiFePO4＋卡式爐分工', 'zh-Hans': '500–1,000Wh LiFePO4＋卡式炉分工', en: '500–1,000Wh LiFePO4 + gas stove', es: 'LiFePO4 500–1.000Wh + hornillo de gas' } },
+        { cat: 'comms', verdict: 'ok',
+          name: { 'zh-Hant': 'LoRa / Meshtastic DIY 節點（nRF52 / ESP32）', 'zh-Hans': 'LoRa / Meshtastic DIY 节点（nRF52 / ESP32）', en: 'DIY LoRa / Meshtastic Node', es: 'Nodo DIY LoRa / Meshtastic' },
+          reason: { 'zh-Hant': '低成本低功耗，支援離線加密文字組網。', 'zh-Hans': '低成本低功耗，支持离线加密文字组网。', en: 'Low cost, ultra-low draw, encrypted offline mesh.', es: 'Bajo costo y consumo, red cifrada offline.' },
+          alt: { 'zh-Hant': '首選 nRF52＋高處室外天線', 'zh-Hans': '首选 nRF52＋高处室外天线', en: 'nRF52 board + elevated antenna', es: 'Placa nRF52 + antena elevada' } },
+        { cat: 'water', verdict: 'ok',
+          name: { 'zh-Hant': '重力式濾水器＋淨水錠雙防線', 'zh-Hans': '重力式滤水器＋净水片双防线', en: 'Gravity Filter + Purification Tablets', es: 'Filtro por gravedad + pastillas' },
+          reason: { 'zh-Hant': '免電力、可擴展，兼顧懸浮物與病原體。', 'zh-Hans': '免电力、可扩展，兼顾悬浮物与病原体。', en: 'Zero power, scalable, dual barrier.', es: 'Sin luz, escalable y doble barrera.' },
+          alt: { 'zh-Hant': '搭紗布預過濾延長濾芯壽命', 'zh-Hans': '搭纱布预过滤延长滤芯寿命', en: 'Clean cloth pre-filter first', es: 'Prefiltro con tela limpia' } },
+        { cat: 'food', verdict: 'warn',
+          name: { 'zh-Hant': '高價進口冷凍乾燥應急餐桶', 'zh-Hans': '高价进口冷冻干燥应急餐桶', en: 'Pricey Freeze-Dried Emergency Buckets', es: 'Cubos liofilizados de alto precio' },
+          reason: { 'zh-Hant': '每千卡成本高，常塞在角落放到過期。', 'zh-Hans': '每千卡成本高，常塞在角落放到过期。', en: 'High cost per kcal, rarely rotated.', es: 'Alto costo por caloría y poca rotación.' },
+          alt: { 'zh-Hant': '日常乾糧＋烘乾機＋合格肉醬罐頭', 'zh-Hans': '日常干粮＋烘干机＋合格肉酱罐头', en: 'Dry staples + dehydrator + canned jars', es: 'Granos + deshidratador + conservas' } },
+        { cat: 'gear', verdict: 'bad',
+          name: { 'zh-Hant': '來路不明「末日求生大禮包」', 'zh-Hans': '来路不明“末日求生大礼包”', en: 'Generic Pre-Packed “Doomsday Kits”', es: 'Kits genéricos prearmados' },
+          reason: { 'zh-Hant': '塞滿易斷小物，關鍵時刻第一個壞。', 'zh-Hans': '塞满易断小物，关键时刻第一个坏。', en: 'Cheap filler tools that fail under stress.', es: 'Herramientas frágiles que fallan rápido.' },
+          alt: { 'zh-Hant': '依檢核表逐項自組可靠工具', 'zh-Hans': '依核对清单逐项自组可靠工具', en: 'Build piece-by-piece via checklist', es: 'Arma tu equipo pieza a pieza' } }
+      ];
+
+      const DEFAULT_COMMENTS = [
+        {
+          id: 'cm1', author: 'Marcus_TX', lang: 'en', tag: 'test', time: '2d ago', votes: 14,
+          text: {
+            en: 'Tested my 1,024Wh LiFePO4 station in a real 36-hour blackout: LED lights + router + 2 phones only drew ~280Wh/day. Trying to run a microwave for 5 minutes instantly felt wasteful. Your split gas+battery advice saved me $600.',
+            'zh-Hant': '在真實 36 小時停電中實測我的 1,024Wh 磷酸鐵鋰電源：LED 燈＋路由器＋兩台手機每天只消耗約 280Wh。試著開微波爐 5 分鐘立刻覺得太浪費。你「燃氣＋電池分工」的建議幫我省了 600 美元。',
+            'zh-Hans': '在真实 36 小时停电中实测我的 1,024Wh 磷酸铁锂电源：LED 灯＋路由器＋两台手机每天只消耗约 280Wh。试着开微波炉 5 分钟立刻觉得太浪费。你“燃气＋电池分工”的建议帮我省了 600 美元。',
+            es: 'Probé mi estación LiFePO4 de 1.024Wh durante 36 h sin luz: LED + router + 2 móviles gastaron solo ~280Wh/día. Usar el microondas 5 minutos desperdició mucho. Tu consejo de separar gas y batería me ahorró $600.'
+          }
+        },
+        {
+          id: 'cm2', author: 'SG_Node_07', lang: 'zh-Hans', tag: 'errata', time: '4d ago', votes: 9,
+          text: {
+            'zh-Hans': '补充一个新加坡实测：阳台 22 楼放置 923MHz 玻璃钢天线，晚上直线能稳定连上 6 公里外的节点，但一定要做好室外防水胶带。希望下期出一期防水与防雷接地避坑！',
+            'zh-Hant': '補充一個新加坡實測：陽台 22 樓放置 923MHz 玻璃鋼天線，晚上直線能穩定連上 6 公里外的節點，但一定要做好室外防水膠帶。希望下期出一期防水與防雷接地避坑！',
+            en: 'Singapore field note: a 923MHz fiberglass antenna on a 22nd-floor balcony reached nodes 6 km away at night—just seal connectors with proper weatherproofing tape. Would love an episode on waterproofing & grounding!',
+            es: 'Dato desde Singapur: una antena de 923MHz en un piso 22 alcanzó nodos a 6 km de noche. Es clave sellar bien contra la lluvia. ¡Ojalá un video sobre impermeabilización y tierra!'
+          }
+        },
+        {
+          id: 'cm3', author: 'Diego_MAD', lang: 'es', tag: 'topic', time: '1w ago', votes: 11,
+          text: {
+            es: 'Excelente canal. ¿Podrías hacer una guía sobre cómo almacenar gasolina o cartuchos de butano de forma segura en apartamentos pequeños sin violar normas de seguridad?',
+            'zh-Hant': '非常棒的頻道！能不能做一期關於「如何在狹小公寓裡安全存放丁烷氣罐或燃料，且不違反消防安全」的指南？',
+            'zh-Hans': '非常棒的频道！能不能做一期关于“如何在狭小公寓里安全存放丁烷气罐或燃料，且不违反消防安全”的指南？',
+            en: 'Great channel. Could you make a guide on storing butane canisters or fuel safely in small apartments without violating basic fire safety?'
+          }
+        },
+        {
+          id: 'cm4', author: 'Kaoshiung_H2O', lang: 'zh-Hant', tag: 'test', time: '10d ago', votes: 7,
+          text: {
+            'zh-Hant': '照著無電肉醬罐頭方法做了兩批，特別把每罐製作日期都寫在瓶蓋上放進 FIFO 追蹤。之前家裡真的放到忘記過期兩罐，這工具超實用！',
+            'zh-Hans': '照着无电肉酱罐头方法做了两批，特别把每罐制作日期都写在瓶盖上放进 FIFO 追踪。之前家里真的放到忘记过期两罐，这工具超实用！',
+            en: 'Made two batches following your meat sauce canning method and logged every lid date into FIFO tracking. I actually forgot two expired jars before—this tool helps a lot!',
+            es: 'Hice dos lotes de salsa de carne siguiendo tu guía y registré las fechas en FIFO. Antes olvidé dos frascos caducados; ¡esta herramienta es muy útil!'
+          }
+        }
+      ];
+
+      /* ========= STATE ========= */
+      function detectLang() {
+        const navs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']).map(s => String(s).toLowerCase());
+        for (const c of navs) {
+          if (c.includes('hant') || c.includes('zh-tw') || c.includes('zh-hk') || c.includes('zh-mo')) return 'zh-Hant';
+          if (c.includes('hans') || c.startsWith('zh')) return 'zh-Hans';
+          if (c.startsWith('es')) return 'es';
+          if (c.startsWith('en')) return 'en';
+        }
+        return 'en';
+      }
+
+      function loadJson(key, fallback) {
+        try {
+          const raw = safeGet(key);
+          if (raw) { const p = JSON.parse(raw); if (p) return p; }
+        } catch (e) {}
+        return fallback;
+      }
+
+      const savedLang = safeGet(K_LANG);
+      let state = {
+        lang: savedLang && I18N[savedLang] ? savedLang : detectLang(),
+        langAuto: !savedLang,
+        theme: safeGet(K_THEME) || 'dark',
+        view: 'home',
+        tool: 'power',
+        archiveCat: 'all', archiveQuery: '',
+        foodRefCat: 'all',
+        commsRegion: 'SG',
+        commsCard: loadJson(K_COMMS, { primary: 'CH0 / LongFast', backup: 'PMR CH4 / VHF', window: '08:00 & 20:00 (5m)', callsign: 'ROCK-01', rally: 'North Park Gate / Metro Exit B' }),
+        canFlags: {},
+        fifo: loadJson(K_FIFO, DEFAULT_FIFO),
+        checkCat: 'all',
+        checklist: loadJson(K_CHECK, DEFAULT_CHECKLIST.map(i => ({ ...i }))),
+        gearCat: 'all', gearVerdict: 'all',
+        commFilter: 'all',
+        comments: loadJson(K_COMMENTS, DEFAULT_COMMENTS.map(c => ({ ...c, voted: false }))),
+        translatedIds: {},
+        appliances: APPLIANCES.map(a => ({ ...a }))
+      };
+
+      /* ========= HELPERS ========= */
+      function t(path) {
+        let cur = I18N[state.lang];
+        for (const p of path.split('.')) { if (cur == null) return ''; cur = cur[p]; }
+        return cur == null ? '' : cur;
+      }
+      function loc(obj) { return typeof obj === 'string' ? obj : (obj[state.lang] || obj['zh-Hant'] || obj.en || ''); }
+      function langLabel(code) { return { 'zh-Hant': '繁中', 'zh-Hans': '简中', en: 'EN', es: 'ES' }[code] || code; }
+
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.getElementById('themeIcon').innerHTML = state.theme === 'dark'
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>';
+      }
+
+      function renderStaticText() {
+        document.documentElement.lang = state.lang;
+        document.title = t('docTitle');
+        document.getElementById('brandTitle').textContent = t('brand');
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === state.lang));
+        document.getElementById('langStatusText').textContent = state.langAuto ? t('status.auto') : t('status.manual');
+        const autoBtn = document.getElementById('autoLangBtn');
+        autoBtn.textContent = t('status.resetAuto');
+        autoBtn.style.display = state.langAuto ? 'none' : 'inline-block';
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const val = t(el.dataset.i18n);
+          if (typeof val === 'string') el.innerHTML = escapeHtml(val).replace(/\n/g, '<br/>');
+        });
+
+        document.getElementById('archiveSearch').placeholder = t('archive.searchPlaceholder');
+        document.getElementById('addCheckInput').placeholder = t('check.addPlaceholder');
+        document.getElementById('fifoName').placeholder = t('fifo.phName');
+        document.getElementById('fifoQty').placeholder = t('fifo.phQty');
+        document.getElementById('cmAuthor').placeholder = t('comm.phName');
+        document.getElementById('cmText').placeholder = t('comm.phText');
+
+        const fCatSel = document.getElementById('fifoCat');
+        ['water', 'food', 'comms', 'gear'].forEach((k, i) => { if (fCatSel.options[i]) fCatSel.options[i].textContent = t('cats.' + k); });
+
+        const cTagSel = document.getElementById('cmTag');
+        ['test', 'topic', 'errata'].forEach((k, i) => { if (cTagSel.options[i]) cTagSel.options[i].textContent = t('comm.tags.' + k); });
+      }
+
+      function renderNav() {
+        const keys = ['home', 'archive', 'tools', 'gear', 'community', 'about'];
+        const html = keys.map(k => `<button type="button" class="nav-btn ${state.view === k ? 'active' : ''}" data-goto="${k}">${escapeHtml(t('nav.' + k))}</button>`).join('');
+        document.getElementById('desktopNav').innerHTML = html;
+        document.getElementById('mobileNav').innerHTML = html;
+      }
+
+      function renderHome() {
+        document.getElementById('pillarsGrid').innerHTML = t('pillars.items').map(p => `
+          <div class="card card-interactive" data-filter-pillar="${p.id}">
+            <div class="pillar-num"><span>${p.code}</span><span>→</span></div>
+            <h3 class="pillar-name">${escapeHtml(p.name)}</h3>
+            <p class="pillar-desc">${escapeHtml(p.desc)}</p>
+          </div>`).join('');
+
+        document.getElementById('quickToolsGrid').innerHTML = t('quickTools.items').map(q => `
+          <div class="card card-interactive" data-open-tool="${q.tool}">
+            <span class="badge badge-accent">${q.tag}</span>
+            <h3 class="tool-preview-title">${escapeHtml(q.title)}</h3>
+            <p class="tool-preview-desc">${escapeHtml(q.desc)}</p>
+            <span class="text-link">${escapeHtml(t('quickTools.open'))}</span>
+          </div>`).join('');
+      }
+
+      function renderArchive() {
+        const cats = ['all', 'comms', 'water', 'food', 'gear'];
+        document.getElementById('archiveFilters').innerHTML = cats.map(c =>
+          `<button type="button" class="chip ${state.archiveCat === c ? 'active' : ''}" data-acat="${c}">${escapeHtml(c === 'all' ? t('archive.all') : t('cats.' + c))}</button>`
+        ).join('');
+        const q = state.archiveQuery.trim().toLowerCase();
+        const filtered = ARCHIVE_ITEMS.filter(item => {
+          if (state.archiveCat !== 'all' && item.cat !== state.archiveCat) return false;
+          if (!q) return true;
+          return (item.code + ' ' + loc(item.title) + ' ' + loc(item.summary) + ' ' + (loc(item.bullets) || []).join(' ')).toLowerCase().includes(q);
+        });
+        document.getElementById('archiveEmpty').style.display = filtered.length ? 'none' : 'block';
+        document.getElementById('archiveGrid').innerHTML = filtered.map(item => `
+          <article class="card card-interactive archive-card" data-brief-id="${item.id}">
+            <div class="archive-meta">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="badge badge-accent">${item.code}</span>
+                <span class="badge badge-neutral">${escapeHtml(t('cats.' + item.cat))}</span>
+              </div>
+              <span class="mono" style="font-size:0.74rem;color:var(--text-dim);">${escapeHtml(item.views)} · ${escapeHtml(item.duration)}</span>
+            </div>
+            <h3 class="archive-title">${escapeHtml(loc(item.title))}</h3>
+            <p class="archive-summary">${escapeHtml(loc(item.summary))}</p>
+            <ul class="archive-bullets">${(loc(item.bullets) || []).slice(0, 2).map(b => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+            <div class="archive-footer">
+              <span class="text-link">${escapeHtml(t('archive.readMore'))}</span>
+              ${item.tool ? `<span class="badge badge-ok">${item.tool.toUpperCase()}</span>` : ''}
+            </div>
+          </article>`).join('');
+      }
+
+      /* ========= TOOL 1: POWER + SOLAR ========= */
+      function renderAppliances() {
+        document.getElementById('applianceList').innerHTML = state.appliances.map((a, i) => `
+          <div class="appliance-item ${a.checked ? 'checked' : ''}">
+            <label class="appliance-check">
+              <input type="checkbox" data-app-check="${i}" ${a.checked ? 'checked' : ''} />
+              <span class="appliance-name">${escapeHtml(loc(a.label))}</span>
+            </label>
+            <span class="appliance-watt">${a.watts}W ${a.heat ? '🔥' : ''}</span>
+            <div class="hours-wrap">
+              <input type="number" class="hours-input" data-app-hrs="${i}" min="0" max="24" step="0.1" value="${a.hours}" />
+              <span>${escapeHtml(t('power.hrsUnit'))}</span>
+            </div>
+          </div>`).join('');
+        calcPower();
+      }
+      function calcPower() {
+        const days = Math.max(1, parseFloat(document.getElementById('powerDays').value) || 1);
+        const eff = parseFloat(document.getElementById('powerEff').value) || 0.76;
+        const sW = Math.max(0, parseFloat(document.getElementById('solarWatts').value) || 0);
+        const sH = Math.max(0, parseFloat(document.getElementById('solarHours').value) || 0);
+
+        let dailyWh = 0, peakW = 0, hasHeat = false;
+        state.appliances.forEach(a => {
+          if (!a.checked) return;
+          dailyWh += a.watts * Math.max(0, parseFloat(a.hours) || 0);
+          peakW += a.watts;
+          if (a.heat) hasHeat = true;
+        });
+
+        const neededWh = Math.ceil((dailyWh * days) / eff / 50) * 50;
+        const solarDayWh = Math.round(sW * sH * 0.72);
+        const rechargeDays = solarDayWh > 0 ? (neededWh / solarDayWh).toFixed(1) : '—';
+        const lowUsd = Math.round(neededWh * 0.45 / 10) * 10;
+        const highUsd = Math.round(neededWh * 0.8 / 10) * 10;
+
+        document.getElementById('resBatteryWh').textContent = `${neededWh.toLocaleString()} Wh`;
+        document.getElementById('resDailyWh').textContent = `${Math.round(dailyWh).toLocaleString()} Wh`;
+        document.getElementById('resPeakW').textContent = `${Math.round(peakW).toLocaleString()} W`;
+        document.getElementById('resSolarHarvest').textContent = `${solarDayWh.toLocaleString()} Wh`;
+        document.getElementById('resRechargeDays').textContent = solarDayWh > 0 ? `${rechargeDays} ${t('power.daysSuffix')}` : '—';
+        document.getElementById('resBudget').textContent = neededWh ? `$${lowUsd.toLocaleString()}–$${highUsd.toLocaleString()}` : '$0';
+
+        const adv = document.getElementById('powerAdvice');
+        const selfSuffix = (solarDayWh > 0 && dailyWh > 0 && solarDayWh >= dailyWh / eff) ? t('power.advSelf') : '';
+        if (hasHeat) { adv.className = 'callout callout-bad'; adv.textContent = t('power.advHeat'); }
+        else if (neededWh > 2000) { adv.className = 'callout callout-warn'; adv.textContent = t('power.advWarn') + selfSuffix; }
+        else { adv.className = 'callout callout-ok'; adv.textContent = t('power.advOk') + selfSuffix; }
+      }
+
+      /* ========= TOOL 2: WATER & RATIONS ========= */
+      function calcWaterFood() {
+        const adults = Math.max(1, parseInt(document.getElementById('wfAdults').value, 10) || 1);
+        const kids = Math.max(0, parseInt(document.getElementById('wfKids').value, 10) || 0);
+        const days = Math.max(1, parseInt(document.getElementById('wfDays').value, 10) || 1);
+        const mult = parseFloat(document.getElementById('wfClimate').value) || 1;
+        const eq = adults + kids * 0.7;
+        const drinkL = Math.ceil(eq * 2.5 * days * mult);
+        const utilL = Math.ceil(eq * 2.0 * days);
+        const totalL = drinkL + utilL;
+        const dPct = Math.round((drinkL / Math.max(1, totalL)) * 100);
+
+        document.getElementById('resWaterL').textContent = `${totalL.toLocaleString()} L`;
+        document.getElementById('waterBarDrink').style.width = dPct + '%';
+        document.getElementById('waterBarUtil').style.width = (100 - dPct) + '%';
+        document.getElementById('waterDrinkLbl').textContent = `${t('wf.drinkPrefix')}: ${drinkL} L (${dPct}%)`;
+        document.getElementById('waterUtilLbl').textContent = `${t('wf.utilPrefix')}: ${utilL} L (${100 - dPct}%)`;
+        document.getElementById('resJugs').textContent = `${Math.ceil(totalL / 5)} × 5L`;
+        const kcal = Math.round((adults * 2100 + kids * 1400) * days);
+        document.getElementById('resKcal').textContent = kcal.toLocaleString();
+        document.getElementById('resGrain').textContent = `${(kcal * 0.65 / 3500).toFixed(1)} kg`;
+        document.getElementById('resCans').textContent = `${Math.ceil((adults + kids * 0.6) * days * 0.5)}`;
+        const tip = document.getElementById('wfTip');
+        tip.className = days <= 7 ? 'callout callout-ok' : 'callout callout-warn';
+        tip.textContent = days <= 7 ? t('wf.tipShort') : t('wf.tipLong');
+      }
+
+      /* ========= TOOL 3: DISINFECTION ========= */
+      function calcDisinfect() {
+        const L = Math.max(0.5, parseFloat(document.getElementById('disLiters').value) || 1);
+        const cloudy = document.getElementById('disClarity').value === 'cloudy';
+        const method = document.getElementById('disMethod').value;
+        const highAlt = document.getElementById('disAlt').value === 'high';
+        const steps = [];
+        if (cloudy) steps.push(t('dis.stepFilter'));
+
+        if (method === 'boil') {
+          const mins = highAlt ? 3 : 1;
+          document.getElementById('disPrimaryLabel').textContent = t('dis.boilLbl');
+          document.getElementById('disPrimaryVal').textContent = `${mins} ${t('dis.minUnit')}`;
+          document.getElementById('disWaitVal').textContent = t('dis.waitCool');
+          document.getElementById('disMlVal').textContent = `${L} L`;
+          steps.push(t('dis.stepBoil1'), t('dis.stepBoil2'));
+        } else {
+          const dropsPerL = method === 'bleach6' ? (cloudy ? 4 : 2) : (cloudy ? 3 : 1.5);
+          const mlPerL = method === 'bleach6' ? (cloudy ? 0.2 : 0.1) : (cloudy ? 0.15 : 0.075);
+          const totalDrops = Math.ceil(dropsPerL * L);
+          const totalMl = (mlPerL * L).toFixed(2);
+          document.getElementById('disPrimaryLabel').textContent = t('dis.bleachLbl');
+          document.getElementById('disPrimaryVal').textContent = `${totalDrops} ${t('dis.dropsUnit')}`;
+          document.getElementById('disWaitVal').textContent = t('dis.waitChem');
+          document.getElementById('disMlVal').textContent = `≈ ${totalMl} mL`;
+          steps.push(t('dis.stepChem1'), t('dis.stepChem2'), t('dis.stepChem3'));
+        }
+        document.getElementById('disSteps').innerHTML = steps.map(s => `<li>${escapeHtml(s)}</li>`).join('');
+      }
+
+      /* ========= TOOL 4: FOOD REF & CANNING ========= */
+      function renderFoodTool() {
+        const cats = [['all', t('foodRef.all')], ['lowacid', 'pH > 4.6'], ['highacid', 'pH ≤ 4.6'], ['dry', 'Dry'], ['dehy', 'Dehydrated']];
+        document.getElementById('foodRefFilters').innerHTML = cats.map(([k, lbl]) =>
+          `<button type="button" class="chip ${state.foodRefCat === k ? 'active' : ''}" data-frcat="${k}">${escapeHtml(lbl)}</button>`
+        ).join('');
+        const rows = FOOD_REF.filter(r => state.foodRefCat === 'all' || r.cat === state.foodRefCat);
+        document.getElementById('foodRefBody').innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${escapeHtml(loc(r.type))}</strong></td>
+            <td>${escapeHtml(loc(r.method))}</td>
+            <td class="mono">${escapeHtml(loc(r.shelf))}</td>
+            <td style="color:var(--text-muted);">${escapeHtml(loc(r.risk))}</td>
+          </tr>`).join('');
+
+        document.getElementById('canFlagGrid').innerHTML = CAN_FLAGS.map(f => {
+          const on = !!state.canFlags[f.id];
+          return `<label class="check-row flag-row ${on ? 'flag-on' : ''}">
+            <input type="checkbox" data-canflag="${f.id}" ${on ? 'checked' : ''} />
+            <div class="check-content"><div class="check-text">${escapeHtml(loc(f.label))}</div></div>
+          </label>`;
+        }).join('');
+        const count = Object.values(state.canFlags).filter(Boolean).length;
+        const v = document.getElementById('canVerdict');
+        v.className = count > 0 ? 'callout callout-bad' : 'callout callout-ok';
+        v.textContent = count > 0 ? t('canCheck.dangerMsg').replace('{n}', count) : t('canCheck.safeMsg');
+      }
+
+      /* ========= TOOL 5: COMMS CARD ========= */
+      function renderCommsTool() {
+        document.getElementById('commsRegionFilters').innerHTML = COMMS_REGIONS.map(r =>
+          `<button type="button" class="chip ${state.commsRegion === r.id ? 'active' : ''}" data-creg="${r.id}">${r.label}</button>`
+        ).join('');
+        const reg = COMMS_REGIONS.find(r => r.id === state.commsRegion) || COMMS_REGIONS[0];
+        document.getElementById('commsBandVal').textContent = reg.band;
+        document.getElementById('commsBandNote').textContent = loc(reg.note);
+        document.getElementById('ccRegionTag').textContent = reg.label;
+
+        const c = state.commsCard;
+        document.getElementById('ccPrimary').value = c.primary || '';
+        document.getElementById('ccBackup').value = c.backup || '';
+        document.getElementById('ccWindow').value = c.window || '';
+        document.getElementById('ccCallsign').value = c.callsign || '';
+        document.getElementById('ccRally').value = c.rally || '';
+        updateCommsPreview();
+      }
+      function updateCommsPreview() {
+        const c = state.commsCard;
+        document.getElementById('pvPrimary').textContent = c.primary || '—';
+        document.getElementById('pvBackup').textContent = c.backup || '—';
+        document.getElementById('pvWindow').textContent = c.window || '—';
+        document.getElementById('pvCallsign').textContent = c.callsign || '—';
+        document.getElementById('pvRally').textContent = c.rally || '—';
+      }
+
+      /* ========= TOOL 6: FIFO TRACKER ========= */
+      function renderFifo() {
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const enriched = state.fifo.map(item => {
+          const d = new Date(item.exp + 'T00:00:00');
+          const diff = Math.round((d - today) / 86400000);
+          return { ...item, diff };
+        }).sort((a, b) => a.diff - b.diff);
+
+        const expN = enriched.filter(i => i.diff < 0).length;
+        const soonN = enriched.filter(i => i.diff >= 0 && i.diff <= 90).length;
+        document.getElementById('fifoSummaryBadges').innerHTML = `
+          <span class="badge badge-bad">${escapeHtml(t('fifo.bExpired').replace('{n}', expN))}</span>
+          <span class="badge badge-warn">${escapeHtml(t('fifo.bSoon').replace('{n}', soonN))}</span>
+          <span class="badge badge-neutral">${escapeHtml(t('fifo.bTotal').replace('{n}', enriched.length))}</span>`;
+
+        document.getElementById('fifoBody').innerHTML = enriched.map(i => {
+          let cls = 'badge-ok', txt = t('fifo.safe').replace('{d}', i.diff);
+          if (i.diff < 0) { cls = 'badge-bad'; txt = t('fifo.expired').replace('{d}', Math.abs(i.diff)); }
+          else if (i.diff <= 90) { cls = 'badge-warn'; txt = t('fifo.soon').replace('{d}', i.diff); }
+          return `<tr>
+            <td><strong>${escapeHtml(i.name)}</strong></td>
+            <td><span class="badge badge-neutral">${escapeHtml(t('cats.' + (i.cat || 'food')))}</span></td>
+            <td class="mono">${escapeHtml(i.qty || '—')}</td>
+            <td class="mono">${escapeHtml(i.exp)}</td>
+            <td><span class="badge ${cls}">${escapeHtml(txt)}</span></td>
+            <td class="no-print"><button type="button" class="link-btn" style="color:var(--bad);" data-fifo-del="${i.id}">${escapeHtml(t('fifo.del'))}</button></td>
+          </tr>`;
+        }).join('');
+      }
+
+      /* ========= TOOL 7: CHECKLIST ========= */
+      function renderChecklist() {
+        const cats = ['all', 'comms', 'water', 'food', 'gear'];
+        document.getElementById('checkFilters').innerHTML = cats.map(c =>
+          `<button type="button" class="chip ${state.checkCat === c ? 'active' : ''}" data-ccat="${c}">${escapeHtml(c === 'all' ? t('check.all') : t('cats.' + c))}</button>`
+        ).join('');
+        const total = state.checklist.length;
+        const done = state.checklist.filter(i => i.done).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('checkStats').textContent = t('check.progress').replace('{done}', done).replace('{total}', total).replace('{pct}', pct);
+        document.getElementById('checkProgressBar').style.width = pct + '%';
+
+        const visible = state.checklist.filter(i => state.checkCat === 'all' || i.cat === state.checkCat);
+        document.getElementById('checklistContainer').innerHTML = visible.map(item => `
+          <label class="check-row ${item.done ? 'done' : ''}">
+            <input type="checkbox" data-check-id="${item.id}" ${item.done ? 'checked' : ''} />
+            <div class="check-content">
+              <div class="check-text">${escapeHtml(item.custom ? item.text : loc(item.text))}</div>
+              ${item.note ? `<div class="check-note">${escapeHtml(item.custom ? item.note : loc(item.note))}</div>` : ''}
+            </div>
+            <span class="badge badge-neutral">${escapeHtml(t('cats.' + (item.cat || 'gear')))}</span>
+          </label>`).join('');
+      }
+
+      /* ========= GEAR MATRIX ========= */
+      function renderGear() {
+        const cats = ['all', 'comms', 'water', 'food', 'gear'];
+        document.getElementById('gearCatFilters').innerHTML = cats.map(c =>
+          `<button type="button" class="chip ${state.gearCat === c ? 'active' : ''}" data-gcat="${c}">${escapeHtml(c === 'all' ? t('gear.allCat') : t('cats.' + c))}</button>`
+        ).join('');
+        const vers = [['all', t('gear.allVerdict')], ['ok', t('gear.vOk')], ['warn', t('gear.vWarn')], ['bad', t('gear.vBad')]];
+        document.getElementById('gearVerdictFilters').innerHTML = vers.map(([k, lbl]) =>
+          `<button type="button" class="chip ${state.gearVerdict === k ? 'active' : ''}" data-gver="${k}">${escapeHtml(lbl)}</button>`
+        ).join('');
+        const rows = GEAR_ITEMS.filter(g => (state.gearCat === 'all' || g.cat === state.gearCat) && (state.gearVerdict === 'all' || g.verdict === state.gearVerdict));
+        document.getElementById('gearBody').innerHTML = rows.map(g => {
+          const vc = g.verdict === 'ok' ? 'badge-ok' : (g.verdict === 'warn' ? 'badge-warn' : 'badge-bad');
+          const vt = g.verdict === 'ok' ? t('gear.vOk') : (g.verdict === 'warn' ? t('gear.vWarn') : t('gear.vBad'));
+          return `<tr>
+            <td><div class="gear-name">${escapeHtml(loc(g.name))}</div></td>
+            <td><span class="badge badge-neutral">${escapeHtml(t('cats.' + g.cat))}</span></td>
+            <td><span class="badge ${vc}">${escapeHtml(vt)}</span></td>
+            <td style="color:var(--text-muted);">${escapeHtml(loc(g.reason))}</td>
+            <td><span class="gear-alt">${escapeHtml(loc(g.alt))}</span></td>
+          </tr>`;
+        }).join('');
+      }
+
+      /* ========= COMMUNITY BOARD ========= */
+      function renderCommunity() {
+        const filters = [['all', t('comm.all')], ['test', t('comm.tags.test')], ['topic', t('comm.tags.topic')], ['errata', t('comm.tags.errata')]];
+        document.getElementById('commFilters').innerHTML = filters.map(([k, lbl]) =>
+          `<button type="button" class="chip ${state.commFilter === k ? 'active' : ''}" data-cmf="${k}">${escapeHtml(lbl)}</button>`
+        ).join('');
+
+        const rows = state.comments.filter(c => state.commFilter === 'all' || c.tag === state.commFilter);
+        document.getElementById('commentList').innerHTML = rows.map(c => {
+          const isDiff = c.lang !== state.lang;
+          const isTr = !!state.translatedIds[c.id];
+          let bodyText = '';
+          let tagHtml = '';
+          if (c.custom) {
+            bodyText = escapeHtml(c.text) + (isTr && isDiff ? `<div style="margin-top:6px;font-size:0.8rem;color:var(--text-muted);">${escapeHtml(t('comm.demoNewNote'))}</div>` : '');
+          } else if (isTr && isDiff) {
+            bodyText = escapeHtml(c.text[state.lang] || c.text[c.lang]);
+            tagHtml = `<span class="comment-translated-tag">${escapeHtml(t('comm.translatedTag'))} ${langLabel(c.lang)}</span><br/>`;
+          } else {
+            bodyText = escapeHtml(c.text[c.lang] || loc(c.text));
+          }
+          const tCls = c.tag === 'errata' ? 'badge-warn' : (c.tag === 'test' ? 'badge-ok' : 'badge-accent');
+          return `<article class="comment-card">
+            <div class="comment-head">
+              <div class="comment-author">
+                <strong>${escapeHtml(c.author)}</strong>
+                <span class="badge ${tCls}">${escapeHtml(t('comm.tags.' + c.tag))}</span>
+                <span class="badge badge-neutral">${langLabel(c.lang)}</span>
+              </div>
+              <span class="mono" style="font-size:0.74rem;color:var(--text-dim);">${escapeHtml(c.time)}</span>
+            </div>
+            <div class="comment-body">${tagHtml}${bodyText}</div>
+            <div class="comment-actions">
+              <button type="button" class="vote-btn ${c.voted ? 'voted' : ''}" data-cm-vote="${c.id}">▲ ${c.votes || 0}</button>
+              ${isDiff ? `<button type="button" class="link-btn" data-cm-tr="${c.id}">${escapeHtml(isTr ? t('comm.showOrigBtn') : t('comm.translateBtn'))}</button>` : ''}
+            </div>
+          </article>`;
+        }).join('');
+      }
+
+      /* ========= RENDER ALL / NAV ========= */
+      function renderAll() {
+        applyTheme();
+        renderStaticText();
+        renderNav();
+        renderHome();
+        renderArchive();
+        renderAppliances();
+        calcWaterFood();
+        calcDisinfect();
+        renderFoodTool();
+        renderCommsTool();
+        renderFifo();
+        renderChecklist();
+        renderGear();
+        renderCommunity();
+      }
+      function switchView(v) {
+        state.view = v;
+        document.querySelectorAll('.view').forEach(el => el.classList.toggle('active', el.id === 'view-' + v));
+        renderNav();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      function switchTool(tool) {
+        state.tool = tool;
+        document.querySelectorAll('.subtab').forEach(b => b.classList.toggle('active', b.dataset.tool === tool));
+        document.querySelectorAll('.tool-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tool));
+      }
+
+      function openBrief(id) {
+        const item = ARCHIVE_ITEMS.find(x => x.id === id);
+        if (!item) return;
+        document.getElementById('modalCode').textContent = item.code;
+        document.getElementById('modalCat').textContent = t('cats.' + item.cat);
+        document.getElementById('modalMeta').textContent = `${item.views} · ${item.duration}`;
+        document.getElementById('modalTitle').textContent = loc(item.title);
+        document.getElementById('modalSummary').textContent = loc(item.summary);
+        document.getElementById('modalBullets').innerHTML = (loc(item.bullets) || []).map(b => `<li>${escapeHtml(b)}</li>`).join('');
+        document.getElementById('modalSteps').innerHTML = (loc(item.steps) || []).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+        document.getElementById('modalYoutube').href = item.url;
+        const mToolBtn = document.getElementById('modalToolBtn');
+        const mapTab = { power: 'tools.tabPower', water: 'tools.tabWater', disinfect: 'tools.tabDisinfect', food: 'tools.tabFood', comms: 'tools.tabComms', fifo: 'tools.tabFifo', checklist: 'tools.tabChecklist' };
+        if (item.tool && mapTab[item.tool]) {
+          mToolBtn.style.display = 'inline-flex';
+          mToolBtn.textContent = t(mapTab[item.tool]);
+          mToolBtn.onclick = () => { closeBrief(); switchView('tools'); switchTool(item.tool); };
+        } else {
+          mToolBtn.style.display = 'none';
+        }
+        document.getElementById('briefModal').classList.add('open');
+      }
+      function closeBrief() { document.getElementById('briefModal').classList.remove('open'); }
+
+      /* ========= EVENTS ========= */
+      document.addEventListener('click', (e) => {
+        const goto = e.target.closest('[data-goto]'); if (goto) { switchView(goto.dataset.goto); return; }
+        const pillar = e.target.closest('[data-filter-pillar]'); if (pillar) { state.archiveCat = pillar.dataset.filterPillar; renderArchive(); switchView('archive'); return; }
+        const qt = e.target.closest('[data-open-tool]'); if (qt) { switchView('tools'); switchTool(qt.dataset.openTool); return; }
+        const sub = e.target.closest('.subtab'); if (sub) { switchTool(sub.dataset.tool); return; }
+        const lb = e.target.closest('.lang-btn'); if (lb) { state.lang = lb.dataset.lang; state.langAuto = false; safeSet(K_LANG, state.lang); state.translatedIds = {}; renderAll(); return; }
+        const ac = e.target.closest('[data-acat]'); if (ac) { state.archiveCat = ac.dataset.acat; renderArchive(); return; }
+        const fr = e.target.closest('[data-frcat]'); if (fr) { state.foodRefCat = fr.dataset.frcat; renderFoodTool(); return; }
+        const cr = e.target.closest('[data-creg]'); if (cr) { state.commsRegion = cr.dataset.creg; renderCommsTool(); return; }
+        const cc = e.target.closest('[data-ccat]'); if (cc) { state.checkCat = cc.dataset.ccat; renderChecklist(); return; }
+        const gc = e.target.closest('[data-gcat]'); if (gc) { state.gearCat = gc.dataset.gcat; renderGear(); return; }
+        const gv = e.target.closest('[data-gver]'); if (gv) { state.gearVerdict = gv.dataset.gver; renderGear(); return; }
+        const dc = e.target.closest('[data-days]'); if (dc) { document.getElementById('wfDays').value = dc.dataset.days; calcWaterFood(); return; }
+        const cmf = e.target.closest('[data-cmf]'); if (cmf) { state.commFilter = cmf.dataset.cmf; renderCommunity(); return; }
+        const tr = e.target.closest('[data-cm-tr]'); if (tr) { const id = tr.dataset.cmTr; state.translatedIds[id] = !state.translatedIds[id]; renderCommunity(); return; }
+        const vt = e.target.closest('[data-cm-vote]'); if (vt) {
+          const item = state.comments.find(x => x.id === vt.dataset.cmVote);
+          if (item) { item.voted = !item.voted; item.votes = (item.votes || 0) + (item.voted ? 1 : -1); safeSet(K_COMMENTS, JSON.stringify(state.comments)); renderCommunity(); }
+          return;
+        }
+        const fd = e.target.closest('[data-fifo-del]'); if (fd) {
+          state.fifo = state.fifo.filter(x => x.id !== fd.dataset.fifoDel);
+          safeSet(K_FIFO, JSON.stringify(state.fifo)); renderFifo(); return;
+        }
+        const br = e.target.closest('[data-brief-id]'); if (br) { openBrief(br.dataset.briefId); return; }
+      });
+
+      document.getElementById('brandHome').addEventListener('click', () => switchView('home'));
+      document.getElementById('openPowerFromHero').addEventListener('click', () => { switchView('tools'); switchTool('power'); });
+      document.getElementById('openFeaturedBrief').addEventListener('click', () => openBrief('pwr-01'));
+      document.getElementById('modalFeedbackBtn').addEventListener('click', () => { closeBrief(); switchView('community'); });
+      document.getElementById('themeToggle').addEventListener('click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; safeSet(K_THEME, state.theme); applyTheme(); });
+      document.getElementById('autoLangBtn').addEventListener('click', () => { safeDel(K_LANG); state.lang = detectLang(); state.langAuto = true; state.translatedIds = {}; renderAll(); });
+      ['printBtn', 'checkPrintBtn', 'aboutPrintBtn', 'modalPrintBtn', 'ccPrintBtn'].forEach(id => document.getElementById(id).addEventListener('click', () => window.print()));
+      document.getElementById('archiveSearch').addEventListener('input', e => { state.archiveQuery = e.target.value; renderArchive(); });
+
+      document.getElementById('applianceList').addEventListener('change', e => {
+        if (e.target.dataset.appCheck !== undefined) {
+          const i = Number(e.target.dataset.appCheck); state.appliances[i].checked = e.target.checked;
+          e.target.closest('.appliance-item').classList.toggle('checked', e.target.checked); calcPower();
+        }
+      });
+      document.getElementById('applianceList').addEventListener('input', e => {
+        if (e.target.dataset.appHrs !== undefined) { state.appliances[Number(e.target.dataset.appHrs)].hours = parseFloat(e.target.value) || 0; calcPower(); }
+      });
+      ['powerDays', 'powerEff', 'solarWatts', 'solarHours'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calcPower);
+        document.getElementById(id).addEventListener('change', calcPower);
+      });
+      ['wfAdults', 'wfKids', 'wfDays', 'wfClimate'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calcWaterFood);
+        document.getElementById(id).addEventListener('change', calcWaterFood);
+      });
+      ['disLiters', 'disClarity', 'disMethod', 'disAlt'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calcDisinfect);
+        document.getElementById(id).addEventListener('change', calcDisinfect);
+      });
+      document.getElementById('canFlagGrid').addEventListener('change', e => {
+        if (e.target.dataset.canflag) { state.canFlags[e.target.dataset.canflag] = e.target.checked; renderFoodTool(); }
+      });
+      [['ccPrimary','primary'],['ccBackup','backup'],['ccWindow','window'],['ccCallsign','callsign'],['ccRally','rally']].forEach(([elId, key]) => {
+        document.getElementById(elId).addEventListener('input', e => {
+          state.commsCard[key] = e.target.value; safeSet(K_COMMS, JSON.stringify(state.commsCard)); updateCommsPreview();
+        });
+      });
+
+      document.getElementById('fifoForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('fifoName').value.trim();
+        const exp = document.getElementById('fifoExp').value;
+        if (!name || !exp) return;
+        state.fifo.push({ id: 'f-' + Date.now(), cat: document.getElementById('fifoCat').value, name, qty: document.getElementById('fifoQty').value.trim() || '1', exp });
+        safeSet(K_FIFO, JSON.stringify(state.fifo));
+        document.getElementById('fifoName').value = ''; document.getElementById('fifoQty').value = '';
+        renderFifo();
+      });
+
+      document.getElementById('checklistContainer').addEventListener('change', e => {
+        const id = e.target.dataset.checkId; if (!id) return;
+        const item = state.checklist.find(x => x.id === id);
+        if (item) { item.done = e.target.checked; safeSet(K_CHECK, JSON.stringify(state.checklist)); renderChecklist(); }
+      });
+      document.getElementById('checkResetBtn').addEventListener('click', () => { state.checklist.forEach(i => i.done = false); safeSet(K_CHECK, JSON.stringify(state.checklist)); renderChecklist(); });
+      document.getElementById('addCheckForm').addEventListener('submit', e => {
+        e.preventDefault(); const inp = document.getElementById('addCheckInput'); const v = inp.value.trim(); if (!v) return;
+        state.checklist.push({ id: 'u-' + Date.now(), cat: state.checkCat === 'all' ? 'gear' : state.checkCat, done: false, custom: true, text: v, note: '' });
+        inp.value = ''; safeSet(K_CHECK, JSON.stringify(state.checklist)); renderChecklist();
+      });
+
+      document.getElementById('commentForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const author = document.getElementById('cmAuthor').value.trim();
+        const text = document.getElementById('cmText').value.trim();
+        if (!author || !text) return;
+        state.comments.unshift({
+          id: 'cm-' + Date.now(), author, tag: document.getElementById('cmTag').value,
+          lang: document.getElementById('cmLang').value, time: 'just now', votes: 1, voted: true, custom: true, text
+        });
+        safeSet(K_COMMENTS, JSON.stringify(state.comments));
+        document.getElementById('cmText').value = '';
+        renderCommunity();
+      });
+
+      document.getElementById('modalClose').addEventListener('click', closeBrief);
+      document.getElementById('briefModal').addEventListener('click', e => { if (e.target.id === 'briefModal') closeBrief(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBrief(); });
+
+      // Default FIFO expiry input to +6 months
+      const defExp = new Date(); defExp.setMonth(defExp.getMonth() + 6);
+      document.getElementById('fifoExp').value = defExp.toISOString().slice(0, 10);
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

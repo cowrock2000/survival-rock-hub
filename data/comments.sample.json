@@ -1,0 +1,58 @@
+[
+  {
+    "id": "cm1",
+    "author": "Marcus_TX",
+    "lang": "en",
+    "tag": "test",
+    "time": "2d ago",
+    "votes": 14,
+    "text": {
+      "en": "Tested my 1,024Wh LiFePO4 station in a real 36-hour blackout: LED lights + router + 2 phones only drew ~280Wh/day. Trying to run a microwave for 5 minutes instantly felt wasteful. Your split gas+battery advice saved me $600.",
+      "zh-Hant": "在真實 36 小時停電中實測我的 1,024Wh 磷酸鐵鋰電源：LED 燈＋路由器＋兩台手機每天只消耗約 280Wh。試著開微波爐 5 分鐘立刻覺得太浪費。你「燃氣＋電池分工」的建議幫我省了 600 美元。",
+      "zh-Hans": "在真实 36 小时停电中实测我的 1,024Wh 磷酸铁锂电源：LED 灯＋路由器＋两台手机每天只消耗约 280Wh。试着开微波炉 5 分钟立刻觉得太浪费。你“燃气＋电池分工”的建议帮我省了 600 美元。",
+      "es": "Probé mi estación LiFePO4 de 1.024Wh durante 36 h sin luz: LED + router + 2 móviles gastaron solo ~280Wh/día. Usar el microondas 5 minutos desperdició mucho. Tu consejo de separar gas y batería me ahorró $600."
+    }
+  },
+  {
+    "id": "cm2",
+    "author": "SG_Node_07",
+    "lang": "zh-Hans",
+    "tag": "errata",
+    "time": "4d ago",
+    "votes": 9,
+    "text": {
+      "zh-Hans": "补充一个新加坡实测：阳台 22 楼放置 923MHz 玻璃钢天线，晚上直线能稳定连上 6 公里外的节点，但一定要做好室外防水胶带。希望下期出一期防水与防雷接地避坑！",
+      "zh-Hant": "補充一個新加坡實測：陽台 22 樓放置 923MHz 玻璃鋼天線，晚上直線能穩定連上 6 公里外的節點，但一定要做好室外防水膠帶。希望下期出一期防水與防雷接地避坑！",
+      "en": "Singapore field note: a 923MHz fiberglass antenna on a 22nd-floor balcony reached nodes 6 km away at night—just seal connectors with proper weatherproofing tape. Would love an episode on waterproofing & grounding!",
+      "es": "Dato desde Singapur: una antena de 923MHz en un piso 22 alcanzó nodos a 6 km de noche. Es clave sellar bien contra la lluvia. ¡Ojalá un video sobre impermeabilización y tierra!"
+    }
+  },
+  {
+    "id": "cm3",
+    "author": "Diego_MAD",
+    "lang": "es",
+    "tag": "topic",
+    "time": "1w ago",
+    "votes": 11,
+    "text": {
+      "es": "Excelente canal. ¿Podrías hacer una guía sobre cómo almacenar gasolina o cartuchos de butano de forma segura en apartamentos pequeños sin violar normas de seguridad?",
+      "zh-Hant": "非常棒的頻道！能不能做一期關於「如何在狹小公寓裡安全存放丁烷氣罐或燃料，且不違反消防安全」的指南？",
+      "zh-Hans": "非常棒的频道！能不能做一期关于“如何在狭小公寓里安全存放丁烷气罐或燃料，且不违反消防安全”的指南？",
+      "en": "Great channel. Could you make a guide on storing butane canisters or fuel safely in small apartments without violating basic fire safety?"
+    }
+  },
+  {
+    "id": "cm4",
+    "author": "Kaoshiung_H2O",
+    "lang": "zh-Hant",
+    "tag": "test",
+    "time": "10d ago",
+    "votes": 7,
+    "text": {
+      "zh-Hant": "照著無電肉醬罐頭方法做了兩批，特別把每罐製作日期都寫在瓶蓋上放進 FIFO 追蹤。之前家裡真的放到忘記過期兩罐，這工具超實用！",
+      "zh-Hans": "照着无电肉酱罐头方法做了两批，特别把每罐制作日期都写在瓶盖上放进 FIFO 追踪。之前家里真的放到忘记过期两罐，这工具超实用！",
+      "en": "Made two batches following your meat sauce canning method and logged every lid date into FIFO tracking. I actually forgot two expired jars before—this tool helps a lot!",
+      "es": "Hice dos lotes de salsa de carne siguiendo tu guía y registré las fechas en FIFO. Antes olvidé dos frascos caducados; ¡esta herramienta es muy útil!"
+    }
+  }
+]

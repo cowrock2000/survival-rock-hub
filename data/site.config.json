@@ -1,0 +1,28 @@
+{
+  "siteName": "生存狂-Rock | 城市安全屋档案馆",
+  "siteUrl": "https://your-domain.example",
+  "defaultLang": "zh-Hant",
+  "supportedLangs": ["zh-Hant", "zh-Hans", "en", "es"],
+  "youtube": {
+    "channelId": "UCnwtJooAivVvozXNX2FHxjA",
+    "handle": "@生存狂-Rock",
+    "channelUrl": "https://www.youtube.com/channel/UCnwtJooAivVvozXNX2FHxjA",
+    "rssUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnwtJooAivVvozXNX2FHxjA"
+  },
+  "community": {
+    "mode": "preview-local",
+    "workerEndpoint": "",
+    "turnstileSiteKey": "",
+    "enableOnDemandTranslation": false
+  },
+  "adsense": {
+    "enabled": false,
+    "client": "",
+    "slots": {
+      "homeFooter": "",
+      "archiveInline": "",
+      "toolkitBottom": ""
+    },
+    "note": "仅在获得 Google AdSense 审核通过并配置独立域名及隐私政策页后启用。"
+  }
+}

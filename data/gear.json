@@ -1,0 +1,112 @@
+[
+  {
+    "cat": "gear",
+    "verdict": "bad",
+    "name": {
+      "zh-Hant": "溢價旗艦巨無霸戶外電源（用電池煮飯）",
+      "zh-Hans": "溢价旗舰巨无霸户外电源（用电池煮饭）",
+      "en": "Oversized Flagship Power Station (for Cooking)",
+      "es": "Estación gigante con sobreprecio (para cocinar)"
+    },
+    "reason": {
+      "zh-Hant": "行銷溢價極高，難搬運且用來燒水煮飯效率極差。",
+      "zh-Hans": "营销溢价极高，难搬运且用来烧水煮饭效率极差。",
+      "en": "Huge markup, poor mobility, awful heating efficiency.",
+      "es": "Sobreprecio alto, pesada e ineficiente para calor."
+    },
+    "alt": {
+      "zh-Hant": "500–1,000Wh LiFePO4＋卡式爐分工",
+      "zh-Hans": "500–1,000Wh LiFePO4＋卡式炉分工",
+      "en": "500–1,000Wh LiFePO4 + gas stove",
+      "es": "LiFePO4 500–1.000Wh + hornillo de gas"
+    }
+  },
+  {
+    "cat": "comms",
+    "verdict": "ok",
+    "name": {
+      "zh-Hant": "LoRa / Meshtastic DIY 節點（nRF52 / ESP32）",
+      "zh-Hans": "LoRa / Meshtastic DIY 节点（nRF52 / ESP32）",
+      "en": "DIY LoRa / Meshtastic Node",
+      "es": "Nodo DIY LoRa / Meshtastic"
+    },
+    "reason": {
+      "zh-Hant": "低成本低功耗，支援離線加密文字組網。",
+      "zh-Hans": "低成本低功耗，支持离线加密文字组网。",
+      "en": "Low cost, ultra-low draw, encrypted offline mesh.",
+      "es": "Bajo costo y consumo, red cifrada offline."
+    },
+    "alt": {
+      "zh-Hant": "首選 nRF52＋高處室外天線",
+      "zh-Hans": "首选 nRF52＋高处室外天线",
+      "en": "nRF52 board + elevated antenna",
+      "es": "Placa nRF52 + antena elevada"
+    }
+  },
+  {
+    "cat": "water",
+    "verdict": "ok",
+    "name": {
+      "zh-Hant": "重力式濾水器＋淨水錠雙防線",
+      "zh-Hans": "重力式滤水器＋净水片双防线",
+      "en": "Gravity Filter + Purification Tablets",
+      "es": "Filtro por gravedad + pastillas"
+    },
+    "reason": {
+      "zh-Hant": "免電力、可擴展，兼顧懸浮物與病原體。",
+      "zh-Hans": "免电力、可扩展，兼顾悬浮物与病原体。",
+      "en": "Zero power, scalable, dual barrier.",
+      "es": "Sin luz, escalable y doble barrera."
+    },
+    "alt": {
+      "zh-Hant": "搭紗布預過濾延長濾芯壽命",
+      "zh-Hans": "搭纱布预过滤延长滤芯寿命",
+      "en": "Clean cloth pre-filter first",
+      "es": "Prefiltro con tela limpia"
+    }
+  },
+  {
+    "cat": "food",
+    "verdict": "warn",
+    "name": {
+      "zh-Hant": "高價進口冷凍乾燥應急餐桶",
+      "zh-Hans": "高价进口冷冻干燥应急餐桶",
+      "en": "Pricey Freeze-Dried Emergency Buckets",
+      "es": "Cubos liofilizados de alto precio"
+    },
+    "reason": {
+      "zh-Hant": "每千卡成本高，常塞在角落放到過期。",
+      "zh-Hans": "每千卡成本高，常塞在角落放到过期。",
+      "en": "High cost per kcal, rarely rotated.",
+      "es": "Alto costo por caloría y poca rotación."
+    },
+    "alt": {
+      "zh-Hant": "日常乾糧＋烘乾機＋合格肉醬罐頭",
+      "zh-Hans": "日常干粮＋烘干机＋合格肉酱罐头",
+      "en": "Dry staples + dehydrator + canned jars",
+      "es": "Granos + deshidratador + conservas"
+    }
+  },
+  {
+    "cat": "gear",
+    "verdict": "bad",
+    "name": {
+      "zh-Hant": "來路不明「末日求生大禮包」",
+      "zh-Hans": "来路不明“末日求生大礼包”",
+      "en": "Generic Pre-Packed “Doomsday Kits”",
+      "es": "Kits genéricos prearmados"
+    },
+    "reason": {
+      "zh-Hant": "塞滿易斷小物，關鍵時刻第一個壞。",
+      "zh-Hans": "塞满易断小物，关键时刻第一个坏。",
+      "en": "Cheap filler tools that fail under stress.",
+      "es": "Herramientas frágiles que fallan rápido."
+    },
+    "alt": {
+      "zh-Hant": "依檢核表逐項自組可靠工具",
+      "zh-Hans": "依核对清单逐项自组可靠工具",
+      "en": "Build piece-by-piece via checklist",
+      "es": "Arma tu equipo pieza a pieza"
+    }
+  }
+]

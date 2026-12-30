@@ -1,0 +1,396 @@
+[
+  {
+    "id": "pwr-01",
+    "code": "PWR-01",
+    "cat": "gear",
+    "duration": "20:01",
+    "views": "161K",
+    "url": "https://www.youtube.com/channel/UCnwtJooAivVvozXNX2FHxjA",
+    "tool": "power",
+    "title": {
+      "zh-Hant": "避開城市末日裝備陷阱！高價戶外電源是救命還是智商稅？",
+      "zh-Hans": "避开城市末日装备陷阱！高价户外电源是救命还是智商税？",
+      "en": "Avoid Urban Gear Traps: Are Expensive Portable Power Stations Worth It?",
+      "es": "Evita trampas urbanas: ¿valen la pena las estaciones portátiles caras?"
+    },
+    "summary": {
+      "zh-Hant": "拆解停電焦慮背後的裝備行銷，教你計算真實電量損耗與高功率電器誤區。",
+      "zh-Hans": "拆解停电焦虑背后的装备营销，教你计算真实电量损耗与高功率电器误区。",
+      "en": "Breaks down blackout marketing hype, true inverter losses, and heating-load traps.",
+      "es": "Desmonta el marketing de apagones, pérdidas reales y errores de carga."
+    },
+    "bullets": {
+      "zh-Hant": [
+        "先列「必須通電」的設備，而不是把平時家電全搬上電池",
+        "標稱 1,000Wh 實際可用電量約 700–780Wh",
+        "煮水交給卡式爐，電池留給通訊與照明"
+      ],
+      "zh-Hans": [
+        "先列“必须通电”的设备，而不是把平时家电全搬上电池",
+        "标称 1,000Wh 实际可用电量约 700–780Wh",
+        "烧水交给卡式炉，电池留给通讯与照明"
+      ],
+      "en": [
+        "List critical loads only—not your whole kitchen",
+        "1,000Wh rated yields roughly 700–780Wh usable",
+        "Use gas for heat; save batteries for comms & light"
+      ],
+      "es": [
+        "Prioriza solo cargas críticas",
+        "1.000Wh nominal rinde unos 700–780Wh útiles",
+        "Gas para calor; batería para luz y radio"
+      ]
+    },
+    "steps": {
+      "zh-Hant": [
+        "用「用電＋太陽能計算」確認 3 天停電需求",
+        "確認磷酸鐵鋰（LiFePO4）電芯",
+        "保留預算配置折疊太陽能板"
+      ],
+      "zh-Hans": [
+        "用“用电＋太阳能计算”确认 3 天停电需求",
+        "确认磷酸铁锂（LiFePO4）电芯",
+        "保留预算配置折叠太阳能板"
+      ],
+      "en": [
+        "Run the Power + Solar calculator for 3 days",
+        "Verify LiFePO4 chemistry",
+        "Budget for folding solar panels"
+      ],
+      "es": [
+        "Calcula 3 días con Energía + Solar",
+        "Verifica celdas LiFePO4",
+        "Reserva presupuesto para panel plegable"
+      ]
+    }
+  },
+  {
+    "id": "com-02",
+    "code": "COM-02",
+    "cat": "comms",
+    "duration": "NEW",
+    "views": "NEW",
+    "url": "https://www.youtube.com/channel/UCnwtJooAivVvozXNX2FHxjA",
+    "tool": "comms",
+    "title": {
+      "zh-Hant": "無線電通訊進階：LoRa 技術，百元自建離線加密通訊網路（Meshtastic）",
+      "zh-Hans": "无线电通讯进阶：LoRa 技术，百元自建离线加密通讯网络（Meshtastic）",
+      "en": "Off-Grid Encrypted Mesh: Low-Cost DIY LoRa & Meshtastic Setup Guide",
+      "es": "Red cifrada sin internet: guía DIY de LoRa y Meshtastic"
+    },
+    "summary": {
+      "zh-Hant": "基站癱瘓時，用低功耗節點實現群組加密文字訊息與定位中繼。",
+      "zh-Hans": "基站瘫痪时，用低功耗节点实现群组加密文字消息与定位中继。",
+      "en": "Build a low-power encrypted text & relay network with zero cell towers.",
+      "es": "Red de mensajes cifrados de bajo consumo sin torres celulares."
+    },
+    "bullets": {
+      "zh-Hant": [
+        "刷寫前務必確認所在地區合法頻段",
+        "未裝天線切勿通電發射",
+        "天線高度決定城市傳輸距離"
+      ],
+      "zh-Hans": [
+        "刷写前务必确认所在地区合法频段",
+        "未装天线切勿通电发射",
+        "天线高度决定城市传输距离"
+      ],
+      "en": [
+        "Confirm legal regional frequency first",
+        "Never transmit without antenna attached",
+        "Line-of-sight height dominates urban range"
+      ],
+      "es": [
+        "Verifica la banda legal local",
+        "Nunca transmitas sin antena",
+        "La altura define el alcance urbano"
+      ]
+    },
+    "steps": {
+      "zh-Hant": [
+        "準備 2 個節點做一對一實測",
+        "填寫並列印「家庭紙本通聯卡」"
+      ],
+      "zh-Hans": [
+        "准备 2 个节点做一对一实测",
+        "填写并打印“家庭纸质通联卡”"
+      ],
+      "en": [
+        "Test two nodes in your neighborhood",
+        "Print a backup family comms card"
+      ],
+      "es": [
+        "Prueba dos nodos en tu zona",
+        "Imprime tu tarjeta familiar"
+      ]
+    }
+  },
+  {
+    "id": "com-01",
+    "code": "COM-01",
+    "cat": "comms",
+    "duration": "15:29",
+    "views": "6.1K",
+    "url": "https://www.youtube.com/channel/UCnwtJooAivVvozXNX2FHxjA",
+    "tool": "comms",
+    "title": {
+      "zh-Hant": "無線電的使用邏輯與安全！生存狂眼中的信號偽裝與靜默",
+      "zh-Hans": "无线电的使用逻辑與安全！生存狂眼中的信号伪装与静默",
+      "en": "Radio Logic & OPSEC: Signal Silence and Camouflage",
+      "es": "Lógica y seguridad en radio: silencio de señal"
+    },
+    "summary": {
+      "zh-Hant": "發射即暴露；重點是接收優先、簡短通聯與靜默紀律。",
+      "zh-Hans": "发射即暴露；重点是接收优先、简短通联与静默纪律。",
+      "en": "Transmitting exposes location—prioritize passive listening.",
+      "es": "Transmitir expone tu posición; prioriza escuchar."
+    },
+    "bullets": {
+      "zh-Hant": [
+        "接收（RX）幾乎零風險，發射（TX）要短",
+        "約定通聯時窗與備用頻率",
+        "耳機防止聲音洩漏"
+      ],
+      "zh-Hans": [
+        "接收（RX）几乎零风险，发射（TX）要短",
+        "约定通联时窗与备用频率",
+        "耳机防止声音泄露"
+      ],
+      "en": [
+        "Keep transmissions brief and scheduled",
+        "Pre-arrange windows and backup channels",
+        "Use an earpiece"
+      ],
+      "es": [
+        "Transmisiones breves y con horario",
+        "Canales alternativos pactados",
+        "Usa auriculares"
+      ]
+    },
+    "steps": {
+      "zh-Hant": [
+        "寫下紙本通聯卡並與家人核對"
+      ],
+      "zh-Hans": [
+        "写下纸质通联卡并与家人核对"
+      ],
+      "en": [
+        "Fill out the printable comms card"
+      ],
+      "es": [
+        "Completa la tarjeta impresa"
+      ]
+    }
+  },
+  {
+    "id": "fod-02",
+    "code": "FOD-02",
+    "cat": "food",
+    "duration": "18:11",
+    "views": "2.7K",
+    "url": "https://www.youtube.com/channel/UCnwtJooAivVvozXNX2FHxjA",
+    "tool": "food",
+    "title": {
+      "zh-Hant": "無電保存 2 年的肉醬罐頭教學 | 末日食物儲存",
+      "zh-Hans": "无电保存 2 年的肉酱罐头教学 | 末日食物储存",
+      "en": "Canning Meat Sauce for 2-Year Power-Free Storage",
+      "es": "Conserva de salsa de carne para 2 años sin luz"
+    },
+    "summary": {
+      "zh-Hant": "把易腐肉類轉化為常溫高熱量儲備，嚴守低酸高壓滅菌與開罐紅線。",
+      "zh-Hans": "把易腐肉类转化为常温高热量储备，严守低酸高压灭菌与开罐红线。",
+      "en": "Turn freezer meat into shelf-stable protein safely.",
+      "es": "Convierte carne perecedera en reserva sin congelador."
+    },
+    "bullets": {
+      "zh-Hant": [
+        "肉類屬低酸食物，必須嚴格高壓滅菌",
+        "確認真空凹陷並標註日期輪換"
+      ],
+      "zh-Hans": [
+        "肉类属低酸食物，必须严格高压灭菌",
+        "确认真空凹陷并标注日期轮换"
+      ],
+      "en": [
+        "Low-acid meat requires proper pressure canning",
+        "Verify lid seal and label dates for FIFO"
+      ],
+      "es": [
+        "Carne requiere olla a presión adecuada",
+        "Verifica sellado y fecha FIFO"
+      ]
+    },
+    "steps": {
+      "zh-Hant": [
+        "開罐前務必走一次「紅線自檢」"
+      ],
+      "zh-Hans": [
+        "开罐前务必走一次“红线自检”"
+      ],
+      "en": [
+        "Run the before-opening red-flag check"
+      ],
+      "es": [
+        "Usa el control de líneas rojas"
+      ]
+    }
+  },
+  {
+    "id": "fod-01",
+    "code": "FOD-01",
+    "cat": "food",
+    "duration": "35:34",
+    "views": "6.0K",
+    "url": "https://www.youtube.com/channel/UCnwtJooAivVvozXNX2FHxjA",
+    "tool": "fifo",
+    "title": {
+      "zh-Hant": "城市生存的心理準備與基本法則 | 屯糧與食品烘乾機",
+      "zh-Hans": "城市生存的心理准备与基本法则 | 囤粮与食品烘干机",
+      "en": "Urban Survival Mindset: Dry Pantry & Dehydrating",
+      "es": "Mentalidad urbana: despensa seca y deshidratador"
+    },
+    "summary": {
+      "zh-Hant": "建立低調、可輪換的長期糧倉，不盲目囤積不吃的物資。",
+      "zh-Hans": "建立低调、可轮换的长期粮仓，不盲目囤积不吃的物资。",
+      "en": "Build a quiet, rotatable pantry around foods you actually eat.",
+      "es": "Despensa discreta y rotable con lo que consumes."
+    },
+    "bullets": {
+      "zh-Hant": [
+        "存你平時吃的，吃你平時存的",
+        "善用脫氧劑與烘乾機縮小體積"
+      ],
+      "zh-Hans": [
+        "存你平时吃的，吃你平时存的",
+        "善用脱氧剂与烘干机缩小体积"
+      ],
+      "en": [
+        "Store what you eat, eat what you store",
+        "Use oxygen absorbers and dehydrating"
+      ],
+      "es": [
+        "Almacena lo que comes",
+        "Usa absorbedores y deshidratador"
+      ]
+    },
+    "steps": {
+      "zh-Hant": [
+        "把現有糧倉登記進 FIFO 追蹤器"
+      ],
+      "zh-Hans": [
+        "把现有粮仓登记进 FIFO 追踪器"
+      ],
+      "en": [
+        "Log pantry stock in the FIFO tracker"
+      ],
+      "es": [
+        "Registra tu despensa en FIFO"
+      ]
+    }
+  },
+  {
+    "id": "wat-01",
+    "code": "WAT-01",
+    "cat": "water",
+    "duration": "21:44",
+    "views": "1.3K",
+    "url": "https://www.youtube.com/channel/UCnwtJooAivVvozXNX2FHxjA",
+    "tool": "disinfect",
+    "title": {
+      "zh-Hant": "當水源斷絕，你該如何生存？儲水、取水、安全與淨化",
+      "zh-Hans": "当水源断绝，你该如何生存？储水、取水、安全与净化",
+      "en": "When Water Runs Dry: Storage, Sourcing & Purification",
+      "es": "Cuando se corta el agua: reserva y potabilización"
+    },
+    "summary": {
+      "zh-Hant": "建立三層飲水防線：分散儲水、預過濾、煮沸或合規應急消毒。",
+      "zh-Hans": "建立三层饮水防线：分散储水、预过滤、煮沸或合规应急消毒。",
+      "en": "Build layered water storage, pre-filtration, and safe disinfection.",
+      "es": "Capas de reserva, prefiltrado y desinfección segura."
+    },
+    "bullets": {
+      "zh-Hant": [
+        "濾水器無法取代煮沸／消毒對病毒的處理",
+        "分散容器存放避免單點失效"
+      ],
+      "zh-Hans": [
+        "滤水器无法取代煮沸／消毒对病毒的处理",
+        "分散容器存放避免单点失效"
+      ],
+      "en": [
+        "Combine filtration with boiling or approved disinfectants",
+        "Split containers to avoid single-point loss"
+      ],
+      "es": [
+        "Combina filtrado con hervido o desinfección",
+        "Divide los recipientes"
+      ]
+    },
+    "steps": {
+      "zh-Hant": [
+        "用「飲水消毒換算器」熟悉比例與時間"
+      ],
+      "zh-Hans": [
+        "用“饮水消毒换算器”熟悉比例与时间"
+      ],
+      "en": [
+        "Check exact ratios in the Disinfection Calc"
+      ],
+      "es": [
+        "Revisa dosis en la calculadora"
+      ]
+    }
+  },
+  {
+    "id": "skl-01",
+    "code": "SKL-01",
+    "cat": "gear",
+    "duration": "20:57",
+    "views": "2K+",
+    "url": "https://www.youtube.com/watch?v=yhCgqwWm6gU",
+    "title": {
+      "zh-Hant": "末日硬核技能：城市狹小空間安全屋室內製皮全流程",
+      "zh-Hans": "末日硬核技能：城市狭小空间安全屋室内制皮全流程",
+      "en": "Hardcore Urban Skill: Indoor Leatherworking in Tight Spaces",
+      "es": "Habilidad urbana: cuero en espacios interiores reducidos"
+    },
+    "summary": {
+      "zh-Hant": "沒有工坊也能掌握基礎裝備修復與手工自給。",
+      "zh-Hans": "没有工坊也能掌握基础装备修复与手工自给。",
+      "en": "Compact craft techniques for durable gear repair.",
+      "es": "Reparación duradera de equipo en espacio pequeño."
+    },
+    "bullets": {
+      "zh-Hant": [
+        "重視通風、氣味控制與工具精簡",
+        "從刀鞘、背帶、工具套開始練習"
+      ],
+      "zh-Hans": [
+        "重视通风、气味控制与工具精简",
+        "从刀鞘、背带、工具套开始练习"
+      ],
+      "en": [
+        "Ventilation and compact tools matter most",
+        "Start with functional straps and sheaths"
+      ],
+      "es": [
+        "Ventilación y herramientas mínimas",
+        "Empieza con correas y fundas"
+      ]
+    },
+    "steps": {
+      "zh-Hant": [
+        "整理安全屋基礎縫補工具盒"
+      ],
+      "zh-Hans": [
+        "整理安全屋基础缝补工具盒"
+      ],
+      "en": [
+        "Assemble a compact repair kit"
+      ],
+      "es": [
+        "Arma un kit básico de reparación"
+      ]
+    }
+  }
+]
